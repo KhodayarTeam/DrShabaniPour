@@ -1,0 +1,31 @@
+@using System.Text.Json
+@using DrShabanpourClinic.Core.Class
+@using DrShabanpourClinic.Models.PublicModel
+@if (TempData.TryGetValue(ClsToast.TempDataKey, out var raw) && raw is string json && !string.IsNullOrEmpty(json))
+{
+    List<ToastMessagePublicModel>? items = null;
+    try { items = JsonSerializer.Deserialize<List<ToastMessagePublicModel>>(json); } catch { }
+    if (items != null && items.Count > 0)
+    {
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var msgs = @Html.Raw(ClsSecurity.ToSafeJsonLd(items));
+                msgs.forEach(function (m) {
+                    if (window.aorcToast && typeof window.aorcToast.show === 'function') {
+                        window.aorcToast.show(m.Message || m.message, m.Type || m.type || 'info');
+                    } else if (typeof showToast === 'function') {
+                        showToast(m.Message || m.message, m.Type || m.type || 'info');
+                    } else {
+                        var box = document.getElementById('aorcFallbackAlerts');
+                        if (box) {
+                            var div = document.createElement('div');
+                            div.className = 'alert alert-' + ((m.Type || m.type) === 'error' ? 'danger' : (m.Type || m.type) || 'info') + ' alert-dismissible fade show py-2 px-3 mb-2';
+                            div.textContent = (m.Title || m.title ? (m.Title || m.title) + ': ' : '') + (m.Message || m.message || '');
+                            box.appendChild(div);
+                        }
+                    }
+                });
+            });
+        </script>
+    }
+}

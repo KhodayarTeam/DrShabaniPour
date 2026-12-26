@@ -1,0 +1,153 @@
+@model Table_SiteSetting
+@{
+    ViewData["Title"] = "تنظیمات و متون صفحه اصلی";
+}
+
+<form asp-controller="SiteSettings" asp-action="Index" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="SiteSettingID" />
+    <input type="hidden" asp-for="PortraitImagePath" />
+    <input type="hidden" asp-for="OgImagePath" />
+    <input type="hidden" asp-for="FaviconIcoPath" />
+    <input type="hidden" asp-for="FaviconSvgPath" />
+    <input type="hidden" asp-for="AppleTouchIconPath" />
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger py-2 px-3 small mb-3">
+            <div asp-validation-summary="All" class="mb-0"></div>
+        </div>
+    }
+
+    <div class="aorc-card p-3 mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <h1 class="h5 fw-bold mb-1">مدیریت کامل متون، اطلاعات تماس، نقشه و نمایش بخش‌ها</h1>
+                <p class="text-muted small mb-0">هر تغییری پس از ذخیره، بلافاصله روی سایت عمومی اعمال و کش صفحه اصلی تازه‌سازی می‌شود.</p>
+            </div>
+            <button type="submit" class="aorc-btn aorc-btn-primary"><i class="bi bi-save"></i> ذخیره تمام تغییرات</button>
+        </div>
+    </div>
+
+    <!-- Header & Brand -->
+    <section class="aorc-card p-3 mb-3">
+        <h2 class="h6 fw-bold mb-3"><i class="bi bi-window-sidebar me-1 text-primary"></i> هدر و برند</h2>
+        <div class="row g-3">
+            <div class="col-md-4 aorc-form-group"><label asp-for="BrandTitle" class="aorc-form-label">عنوان برند <span class="required">*</span></label><input asp-for="BrandTitle" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="BrandSubtitle" class="aorc-form-label">زیرعنوان برند</label><input asp-for="BrandSubtitle" class="aorc-form-control" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="HeaderCallButtonText" class="aorc-form-label">دکمه تماس هدر</label><input asp-for="HeaderCallButtonText" class="aorc-form-control" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="HeaderBookButtonText" class="aorc-form-label">دکمه نوبت هدر</label><input asp-for="HeaderBookButtonText" class="aorc-form-control" /></div>
+        </div>
+    </section>
+
+    <!-- Hero & Summary Card -->
+    <section class="aorc-card p-3 mb-3">
+        <h2 class="h6 fw-bold mb-3"><i class="bi bi-stars me-1 text-primary"></i> بخش معرفی اصلی (Hero) و کارت خلاصه مطب</h2>
+        <div class="row g-3">
+            <div class="col-md-3 aorc-form-group"><label asp-for="MedicalCouncilId" class="aorc-form-label">شماره نظام پزشکی <span class="required">*</span></label><input asp-for="MedicalCouncilId" class="aorc-form-control" /></div>
+            <div class="col-md-3 aorc-form-group"><label asp-for="HeroCityBadge" class="aorc-form-label">نشان شهر/محله</label><input asp-for="HeroCityBadge" class="aorc-form-control" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="HeroTitlePrefix" class="aorc-form-label">پیشوند عنوان H1</label><input asp-for="HeroTitlePrefix" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="HeroTitleHighlight" class="aorc-form-label">نام برجسته پزشک (H1)</label><input asp-for="HeroTitleHighlight" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="HeroSpecialtyFirst" class="aorc-form-label">تخصص اول</label><input asp-for="HeroSpecialtyFirst" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="HeroSpecialtySecond" class="aorc-form-label">تخصص دوم</label><input asp-for="HeroSpecialtySecond" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="HeroScheduleSummary" class="aorc-form-label">خلاصه روزهای کاری</label><input asp-for="HeroScheduleSummary" class="aorc-form-control" /></div>
+            <div class="col-12 aorc-form-group"><label asp-for="HeroDescription" class="aorc-form-label">توضیحات Hero</label><textarea asp-for="HeroDescription" class="aorc-form-control" rows="2"></textarea></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="HeroPrimaryCtaText" class="aorc-form-label">متن دکمه اصلی Hero</label><input asp-for="HeroPrimaryCtaText" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="HeroSecondaryCtaText" class="aorc-form-label">متن دکمه دوم Hero</label><input asp-for="HeroSecondaryCtaText" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="SummaryCardBookButtonText" class="aorc-form-label">دکمه رزرو کارت خلاصه</label><input asp-for="SummaryCardBookButtonText" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="SummaryCardTitle" class="aorc-form-label">عنوان کارت خلاصه</label><input asp-for="SummaryCardTitle" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="SummaryCardSubtitle" class="aorc-form-label">زیرعنوان کارت خلاصه</label><input asp-for="SummaryCardSubtitle" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="PortraitAltText" class="aorc-form-label">متن جایگزین (alt) تصویر پزشک</label><input asp-for="PortraitAltText" class="aorc-form-control" /></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="OgImageAltText" class="aorc-form-label">متن جایگزین (og:image:alt)</label><input asp-for="OgImageAltText" class="aorc-form-control" /></div>
+            <div class="col-md-3 aorc-form-group"><label asp-for="PortraitWidth" class="aorc-form-label">عرض تصویر کارت</label><input asp-for="PortraitWidth" type="number" class="aorc-form-control" /></div>
+            <div class="col-md-3 aorc-form-group"><label asp-for="PortraitHeight" class="aorc-form-label">ارتفاع تصویر کارت</label><input asp-for="PortraitHeight" type="number" class="aorc-form-control" /></div>
+        </div>
+        <div class="small text-muted mt-2"><i class="bi bi-info-circle me-1"></i> برای تغییر فایل تصویر پزشک، OG یا آیکون‌ها به بخش <a asp-controller="Media" asp-action="Index" class="fw-bold">رسانه و آیکون‌ها</a> مراجعه کنید.</div>
+    </section>
+
+    <!-- Contact, Booking & Map -->
+    <section class="aorc-card p-3 mb-3">
+        <h2 class="h6 fw-bold mb-3"><i class="bi bi-telephone me-1 text-primary"></i> اطلاعات تماس، نوبت‌دهی و نقشه</h2>
+        <div class="row g-3">
+            <div class="col-md-3 aorc-form-group"><label asp-for="PhonePrimary" class="aorc-form-label">تلفن اول (tel:) <span class="required">*</span></label><input asp-for="PhonePrimary" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-3 aorc-form-group"><label asp-for="PhonePrimaryDisplay" class="aorc-form-label">تلفن اول (نمایشی) <span class="required">*</span></label><input asp-for="PhonePrimaryDisplay" class="aorc-form-control" /></div>
+            <div class="col-md-3 aorc-form-group"><label asp-for="PhoneSecondary" class="aorc-form-label">تلفن دوم (tel:)</label><input asp-for="PhoneSecondary" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-3 aorc-form-group"><label asp-for="PhoneSecondaryDisplay" class="aorc-form-label">تلفن دوم (نمایشی)</label><input asp-for="PhoneSecondaryDisplay" class="aorc-form-control" /></div>
+            <div class="col-md-7 aorc-form-group"><label asp-for="AddressText" class="aorc-form-label">نشانی کامل مطب <span class="required">*</span></label><input asp-for="AddressText" class="aorc-form-control" /></div>
+            <div class="col-md-5 aorc-form-group"><label asp-for="AddressShortCaption" class="aorc-form-label">نشانی کوتاه زیر نقشه</label><input asp-for="AddressShortCaption" class="aorc-form-control" /></div>
+            <div class="col-md-3 aorc-form-group"><label asp-for="BookingDomain" class="aorc-form-label">نام سامانه نوبت‌دهی</label><input asp-for="BookingDomain" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-9 aorc-form-group"><label asp-for="BookingUrl" class="aorc-form-label">لینک نوبت‌دهی اینترنتی <span class="required">*</span></label><input asp-for="BookingUrl" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-8 aorc-form-group"><label asp-for="MapEmbedUrl" class="aorc-form-label">آدرس Iframe نقشه (OpenStreetMap / Google Embed)</label><input asp-for="MapEmbedUrl" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="MapEmbedTitle" class="aorc-form-label">عنوان (title) نقشه</label><input asp-for="MapEmbedTitle" class="aorc-form-control" /></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="MapExternalUrl" class="aorc-form-label">لینک خارجی مسیریابی (نشان) <span class="required">*</span></label><input asp-for="MapExternalUrl" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-3 aorc-form-group"><label asp-for="MapButtonText" class="aorc-form-label">متن دکمه مسیریابی</label><input asp-for="MapButtonText" class="aorc-form-control" /></div>
+            <div class="col-md-3 aorc-form-group"><label asp-for="MapSecondaryButtonText" class="aorc-form-label">متن دکمه زیر نقشه</label><input asp-for="MapSecondaryButtonText" class="aorc-form-control" /></div>
+        </div>
+    </section>
+
+    <!-- Section Headings -->
+    <section class="aorc-card p-3 mb-3">
+        <h2 class="h6 fw-bold mb-3"><i class="bi bi-type-h2 me-1 text-primary"></i> عناوین و توضیحات بخش‌های صفحه اصلی</h2>
+        <div class="row g-3">
+            <div class="col-md-3 aorc-form-group"><label asp-for="ServicesKicker" class="aorc-form-label">برچسب بخش خدمات</label><input asp-for="ServicesKicker" class="aorc-form-control" /></div>
+            <div class="col-md-9 aorc-form-group"><label asp-for="ServicesTitle" class="aorc-form-label">عنوان بخش خدمات</label><input asp-for="ServicesTitle" class="aorc-form-control" /></div>
+            <div class="col-12 aorc-form-group"><label asp-for="ServicesSubtitle" class="aorc-form-label">توضیح بخش خدمات</label><input asp-for="ServicesSubtitle" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="PediatricNoticeTitle" class="aorc-form-label">عنوان هشدار کودکان</label><input asp-for="PediatricNoticeTitle" class="aorc-form-control" /></div>
+            <div class="col-md-8 aorc-form-group"><label asp-for="PediatricNoticeText" class="aorc-form-label">متن هشدار کودکان</label><input asp-for="PediatricNoticeText" class="aorc-form-control" /></div>
+
+            <div class="col-md-3 aorc-form-group"><label asp-for="GuidanceKicker" class="aorc-form-label">برچسب بخش راهنما</label><input asp-for="GuidanceKicker" class="aorc-form-control" /></div>
+            <div class="col-md-9 aorc-form-group"><label asp-for="GuidanceTitle" class="aorc-form-label">عنوان بخش راهنما</label><input asp-for="GuidanceTitle" class="aorc-form-control" /></div>
+            <div class="col-12 aorc-form-group"><label asp-for="GuidanceSubtitle" class="aorc-form-label">توضیح بخش راهنما</label><input asp-for="GuidanceSubtitle" class="aorc-form-control" /></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="SymptomsCardTitle" class="aorc-form-label">عنوان کارت علائم</label><input asp-for="SymptomsCardTitle" class="aorc-form-control" /></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="TipsCardTitle" class="aorc-form-label">عنوان کارت نکات پیش از مراجعه</label><input asp-for="TipsCardTitle" class="aorc-form-control" /></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="SymptomsCardDescription" class="aorc-form-label">توضیح کارت علائم</label><input asp-for="SymptomsCardDescription" class="aorc-form-control" /></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="TipsCardDescription" class="aorc-form-label">توضیح کارت نکات</label><input asp-for="TipsCardDescription" class="aorc-form-control" /></div>
+
+            <div class="col-md-3 aorc-form-group"><label asp-for="BookingKicker" class="aorc-form-label">برچسب بخش نوبت‌دهی</label><input asp-for="BookingKicker" class="aorc-form-control" /></div>
+            <div class="col-md-9 aorc-form-group"><label asp-for="BookingTitle" class="aorc-form-label">عنوان بخش نوبت‌دهی</label><input asp-for="BookingTitle" class="aorc-form-control" /></div>
+            <div class="col-12 aorc-form-group"><label asp-for="BookingSubtitle" class="aorc-form-label">توضیح بخش نوبت‌دهی</label><input asp-for="BookingSubtitle" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="ScheduleCardTitle" class="aorc-form-label">عنوان کارت روزهای کاری</label><input asp-for="ScheduleCardTitle" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="ScheduleCardSubtitle" class="aorc-form-label">توضیح کارت روزهای کاری</label><input asp-for="ScheduleCardSubtitle" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="ScheduleCallLabel" class="aorc-form-label">برچسب باکس تماس</label><input asp-for="ScheduleCallLabel" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="BookingCardTitle" class="aorc-form-label">عنوان کارت نوبت‌دهی آنلاین</label><input asp-for="BookingCardTitle" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="BookingCardSubtitle" class="aorc-form-label">توضیح کارت نوبت‌دهی</label><input asp-for="BookingCardSubtitle" class="aorc-form-control" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="BookingCardPlatformLabel" class="aorc-form-label">برچسب سامانه</label><input asp-for="BookingCardPlatformLabel" class="aorc-form-control" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="BookingCardBadgeText" class="aorc-form-label">نشان کارت</label><input asp-for="BookingCardBadgeText" class="aorc-form-control" /></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="BookingCardNoticeText" class="aorc-form-label">یادداشت کارت نوبت‌دهی</label><input asp-for="BookingCardNoticeText" class="aorc-form-control" /></div>
+            <div class="col-md-3 aorc-form-group"><label asp-for="BookingCardPrimaryBtnText" class="aorc-form-label">دکمه اصلی نوبت‌دهی</label><input asp-for="BookingCardPrimaryBtnText" class="aorc-form-control" /></div>
+            <div class="col-md-3 aorc-form-group"><label asp-for="BookingCardSecondaryBtnText" class="aorc-form-label">دکمه تماس نوبت‌دهی</label><input asp-for="BookingCardSecondaryBtnText" class="aorc-form-control" /></div>
+
+            <div class="col-md-3 aorc-form-group"><label asp-for="FaqKicker" class="aorc-form-label">برچسب بخش FAQ</label><input asp-for="FaqKicker" class="aorc-form-control" /></div>
+            <div class="col-md-9 aorc-form-group"><label asp-for="FaqTitle" class="aorc-form-label">عنوان بخش FAQ</label><input asp-for="FaqTitle" class="aorc-form-control" /></div>
+
+            <div class="col-md-3 aorc-form-group"><label asp-for="ContactKicker" class="aorc-form-label">برچسب بخش تماس</label><input asp-for="ContactKicker" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="ContactTitle" class="aorc-form-label">عنوان بخش تماس</label><input asp-for="ContactTitle" class="aorc-form-control" /></div>
+            <div class="col-md-5 aorc-form-group"><label asp-for="ContactSubtitle" class="aorc-form-label">توضیح بخش تماس</label><input asp-for="ContactSubtitle" class="aorc-form-control" /></div>
+        </div>
+    </section>
+
+    <!-- Footer & Visibility -->
+    <section class="aorc-card p-3 mb-3">
+        <h2 class="h6 fw-bold mb-3"><i class="bi bi-eye me-1 text-primary"></i> فوتر، نوار موبایل و کنترل نمایش بخش‌ها</h2>
+        <div class="row g-3 mb-3">
+            <div class="col-md-4 aorc-form-group"><label asp-for="FooterBrandTitle" class="aorc-form-label">عنوان فوتر</label><input asp-for="FooterBrandTitle" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="FooterSubtitlePrefix" class="aorc-form-label">متن فوتر (پیش از نظام پزشکی)</label><input asp-for="FooterSubtitlePrefix" class="aorc-form-control" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="MobileStickyBookText" class="aorc-form-label">نوار موبایل - نوبت</label><input asp-for="MobileStickyBookText" class="aorc-form-control" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="MobileStickyCallText" class="aorc-form-label">نوار موبایل - تماس</label><input asp-for="MobileStickyCallText" class="aorc-form-control" /></div>
+        </div>
+        <div class="d-flex flex-wrap gap-4">
+            <div class="form-check"><input asp-for="ShowServicesSection" class="form-check-input" /><label asp-for="ShowServicesSection" class="form-check-label">نمایش بخش خدمات</label></div>
+            <div class="form-check"><input asp-for="ShowPediatricNotice" class="form-check-input" /><label asp-for="ShowPediatricNotice" class="form-check-label">نمایش کادر هشدار کودکان</label></div>
+            <div class="form-check"><input asp-for="ShowGuidanceSection" class="form-check-input" /><label asp-for="ShowGuidanceSection" class="form-check-label">نمایش بخش راهنمای بیمار</label></div>
+            <div class="form-check"><input asp-for="ShowBookingSection" class="form-check-input" /><label asp-for="ShowBookingSection" class="form-check-label">نمایش بخش نوبت‌دهی</label></div>
+            <div class="form-check"><input asp-for="ShowFaqSection" class="form-check-input" /><label asp-for="ShowFaqSection" class="form-check-label">نمایش سوالات متداول</label></div>
+            <div class="form-check"><input asp-for="ShowContactSection" class="form-check-input" /><label asp-for="ShowContactSection" class="form-check-label">نمایش بخش آدرس و نقشه</label></div>
+            <div class="form-check"><input asp-for="ShowSeoPagesInFooter" class="form-check-input" /><label asp-for="ShowSeoPagesInFooter" class="form-check-label">نمایش لینک صفحات تخصصی سئو در فوتر</label></div>
+        </div>
+    </section>
+
+    <div class="aorc-card p-3 d-flex flex-wrap gap-2">
+        <button type="submit" class="aorc-btn aorc-btn-primary"><i class="bi bi-save"></i> ذخیره تغییرات</button>
+        <a asp-controller="AdminDashboard" asp-action="Index" class="aorc-btn aorc-btn-outline">بازگشت به پیشخوان</a>
+    </div>
+</form>

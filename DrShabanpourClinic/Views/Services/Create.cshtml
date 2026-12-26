@@ -1,0 +1,48 @@
+@model Table_Service
+@{
+    ViewData["Title"] = Model.ServiceID > 0 ? "ویرایش خدمت" : "افزودن خدمت جدید";
+}
+
+<section class="aorc-card p-3" style="max-width:760px;">
+    <h1 class="h5 fw-bold mb-3">@ViewData["Title"]</h1>
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="ServiceID" />
+        <div class="row g-3">
+            <div class="col-md-8 aorc-form-group">
+                <label asp-for="Title" class="aorc-form-label">عنوان خدمت <span class="required">*</span></label>
+                <input asp-for="Title" class="aorc-form-control" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4 aorc-form-group">
+                <label asp-for="IconKey" class="aorc-form-label">آیکون</label>
+                <select asp-for="IconKey" class="form-select">
+                    @foreach (var ic in ServiceIconCatalog.Icons)
+                    {
+                        <option value="@ic.Key">@ic.Label</option>
+                    }
+                </select>
+            </div>
+            <div class="col-12 aorc-form-group">
+                <label asp-for="Description" class="aorc-form-label">توضیحات <span class="required">*</span></label>
+                <textarea asp-for="Description" class="aorc-form-control" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger small"></span>
+            </div>
+            <div class="col-md-8 aorc-form-group">
+                <label asp-for="TagsCsv" class="aorc-form-label">برچسب‌ها (با کاما جدا شوند)</label>
+                <input asp-for="TagsCsv" class="aorc-form-control" placeholder="کم‌کاری و پرکاری, ندول تیروئید, تیروئید بارداری" />
+            </div>
+            <div class="col-md-4 aorc-form-group">
+                <label asp-for="SortOrder" class="aorc-form-label">ترتیب نمایش</label>
+                <input asp-for="SortOrder" type="number" class="aorc-form-control" />
+            </div>
+            <div class="col-12">
+                <div class="form-check"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive" class="form-check-label">در صفحه اصلی نمایش داده شود</label></div>
+            </div>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="aorc-btn aorc-btn-primary"><i class="bi bi-save"></i> ذخیره</button>
+            <a asp-action="Index" class="aorc-btn aorc-btn-outline">انصراف</a>
+        </div>
+    </form>
+</section>

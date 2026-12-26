@@ -1,0 +1,120 @@
+@model SeoPagePublicModel
+@{
+    Layout = null;
+    var s = Model.Site;
+    var seo = Model.Seo;
+    var p = Model.Page;
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@p.MetaTitle</title>
+  <meta name="description" content="@p.MetaDescription" />
+  <meta name="robots" content="@(p.IsPublished ? seo.RobotsMetaContent : "noindex, nofollow")" />
+  <meta name="theme-color" content="@seo.ThemeColor" />
+  <link rel="canonical" href="@Model.CanonicalUrl" />
+  <link rel="icon" href="@s.FaviconIcoPath" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="@s.FaviconSvgPath" />
+  <link rel="apple-touch-icon" href="@s.AppleTouchIconPath" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="@seo.OgLocale" />
+  <meta property="og:site_name" content="@seo.OgSiteName" />
+  <meta property="og:title" content="@p.MetaTitle" />
+  <meta property="og:description" content="@p.MetaDescription" />
+  <meta property="og:url" content="@Model.CanonicalUrl" />
+  <meta property="og:image" content="@Model.AbsoluteOgImageUrl" />
+  <meta name="twitter:card" content="@seo.TwitterCard" />
+  <meta name="twitter:title" content="@p.MetaTitle" />
+  <meta name="twitter:description" content="@p.MetaDescription" />
+  <meta name="twitter:image" content="@Model.AbsoluteOgImageUrl" />
+  <link rel="preload" href="/aorc/fonts/Vazirmatn/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="~/css/clinic-public.css" asp-append-version="true" />
+  <script type="application/ld+json">@Html.Raw(Model.SchemaJsonLd)</script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 100 108" width="34" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 28L82 46V80L50 98L18 80V46L50 28Z" stroke="#8F2986" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M46 56C43 49 36 47 33 53C30 60 32 72 38 75C43 77 46 72 47 67H53C54 72 57 77 62 75C68 72 70 60 67 53C64 47 57 49 54 56C52 59 48 59 46 56Z" fill="#FADCEB" stroke="#A6348C" stroke-width="2.4" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">@s.BrandTitle</span>
+          <span class="brand-sub">@s.BrandSubtitle</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-secondary">صفحه اصلی</a>
+        <a href="@s.BookingUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary">@s.HeaderBookButtonText</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="article-hero">
+      <div class="container" style="max-width: 880px;">
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+          <a href="/">صفحه اصلی</a>
+          <span>/</span>
+          <span>@p.Title</span>
+        </nav>
+        <span class="section-kicker">@p.Kicker</span>
+        <h1 class="hero-title" style="font-size: clamp(1.7rem, 3vw, 2.3rem);">@p.H1Title</h1>
+        @if (!string.IsNullOrWhiteSpace(p.Summary))
+        {
+          <p class="hero-desc" style="margin-bottom: 0;">@p.Summary</p>
+        }
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 2.5rem;">
+      <div class="container">
+        <article class="article-card article-body">
+          @Html.Raw(ClsHtmlSanitizer.Sanitize(p.ContentHtml))
+
+          <div style="margin-top: 2.2rem; padding-top: 1.5rem; border-top: 1px solid var(--lilac-200); display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; justify-content: space-between;">
+            <div>
+              <strong style="color: var(--plum-950); display: block;">@s.BrandTitle</strong>
+              <span style="font-size: 0.88rem; color: var(--text-muted);">@s.AddressShortCaption • <span class="ltr-num">@s.PhonePrimaryDisplay</span></span>
+            </div>
+            <a href="@s.BookingUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary">@s.HeaderBookButtonText</a>
+          </div>
+        </article>
+
+        @if (Model.RelatedPages.Count > 0)
+        {
+          <div style="max-width: 880px; margin: 2rem auto 0;">
+            <h2 style="font-size: 1.15rem; color: var(--plum-950); margin-bottom: 0.9rem;">سایر خدمات تخصصی</h2>
+            <div class="action-row">
+              @foreach (var rp in Model.RelatedPages)
+              {
+                <a href="/@rp.Slug" class="btn btn-secondary">@rp.Title</a>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>@s.FooterBrandTitle</strong>
+        <div class="footer-sub">@s.FooterSubtitlePrefix <span class="ltr-num">@s.MedicalCouncilId</span></div>
+      </div>
+      <div class="footer-links">
+        <a href="/">صفحه اصلی</a>
+        <a href="/#contact">آدرس و تماس</a>
+        <a href="@s.BookingUrl" target="_blank" rel="noopener noreferrer">@s.BookingDomain</a>
+      </div>
+    </div>
+  </footer>
+  <script src="~/js/clinic-public.js" asp-append-version="true" defer></script>
+</body>
+</html>

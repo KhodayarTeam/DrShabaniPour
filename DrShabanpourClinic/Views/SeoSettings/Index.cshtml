@@ -1,0 +1,116 @@
+@model SeoSettingViewModel
+@{
+    ViewData["Title"] = "سئو، اسکیما و نقشه سایت";
+}
+
+<form asp-controller="SeoSettings" asp-action="Index" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Setting.SeoSettingID" />
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger py-2 px-3 small mb-3">
+            <div asp-validation-summary="All" class="mb-0"></div>
+        </div>
+    }
+
+    <div class="aorc-card p-3 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <h1 class="h5 fw-bold mb-1">مدیریت کامل سئو، Schema JSON-LD، robots.txt و sitemap.xml</h1>
+            <p class="text-muted small mb-0">خروجی JSON-LD به‌صورت ایمن و بدون امکان تزریق اسکریپت تولید می‌شود.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/sitemap.xml" target="_blank" rel="noopener" class="aorc-btn aorc-btn-export"><i class="bi bi-diagram-3"></i> مشاهده Sitemap</a>
+            <a href="/robots.txt" target="_blank" rel="noopener" class="aorc-btn aorc-btn-outline"><i class="bi bi-robot"></i> مشاهده robots.txt</a>
+            <button type="submit" class="aorc-btn aorc-btn-primary"><i class="bi bi-save"></i> ذخیره تنظیمات سئو</button>
+        </div>
+    </div>
+
+    <section class="aorc-card p-3 mb-3">
+        <h2 class="h6 fw-bold mb-3"><i class="bi bi-search me-1 text-primary"></i> متاتگ‌های اصلی و تأیید سرچ کنسول</h2>
+        <div class="row g-3">
+            <div class="col-md-6 aorc-form-group"><label asp-for="Setting.SiteTitle" class="aorc-form-label">عنوان صفحه (Title) <span class="required">*</span></label><input asp-for="Setting.SiteTitle" class="aorc-form-control" /></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="Setting.CanonicalUrl" class="aorc-form-label">آدرس Canonical <span class="required">*</span></label><input asp-for="Setting.CanonicalUrl" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-12 aorc-form-group"><label asp-for="Setting.MetaDescription" class="aorc-form-label">توضیحات متا (Meta Description) <span class="required">*</span></label><textarea asp-for="Setting.MetaDescription" class="aorc-form-control" rows="2"></textarea></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="Setting.Author" class="aorc-form-label">Author</label><input asp-for="Setting.Author" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="Setting.RobotsMetaContent" class="aorc-form-label">Meta Robots</label><input asp-for="Setting.RobotsMetaContent" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="Setting.ThemeColor" class="aorc-form-label">Theme Color</label><input asp-for="Setting.ThemeColor" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="Setting.GeoPlacename" class="aorc-form-label">Geo Placename</label><input asp-for="Setting.GeoPlacename" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-12 aorc-form-group"><label asp-for="Setting.GoogleSiteVerification" class="aorc-form-label">کد تأیید Google Search Console (مقدار content)</label><input asp-for="Setting.GoogleSiteVerification" class="aorc-form-control" dir="ltr" /></div>
+        </div>
+    </section>
+
+    <section class="aorc-card p-3 mb-3">
+        <h2 class="h6 fw-bold mb-3"><i class="bi bi-share me-1 text-primary"></i> Open Graph و Twitter Card</h2>
+        <div class="row g-3">
+            <div class="col-md-2 aorc-form-group"><label asp-for="Setting.OgType" class="aorc-form-label">og:type</label><input asp-for="Setting.OgType" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="Setting.OgLocale" class="aorc-form-label">og:locale</label><input asp-for="Setting.OgLocale" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-4 aorc-form-group"><label asp-for="Setting.OgSiteName" class="aorc-form-label">og:site_name</label><input asp-for="Setting.OgSiteName" class="aorc-form-control" /></div>
+            <div class="col-md-4 aorc-form-group">
+                <label asp-for="Setting.TwitterCard" class="aorc-form-label">twitter:card</label>
+                <select asp-for="Setting.TwitterCard" class="form-select">
+                    <option value="summary">summary (مناسب تصویر کوچک فعلی)</option>
+                    <option value="summary_large_image">summary_large_image (نیازمند بنر 1200×630)</option>
+                </select>
+            </div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="Setting.OgTitle" class="aorc-form-label">og:title</label><input asp-for="Setting.OgTitle" class="aorc-form-control" /></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="Setting.TwitterTitle" class="aorc-form-label">twitter:title</label><input asp-for="Setting.TwitterTitle" class="aorc-form-control" /></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="Setting.OgDescription" class="aorc-form-label">og:description</label><textarea asp-for="Setting.OgDescription" class="aorc-form-control" rows="2"></textarea></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="Setting.TwitterDescription" class="aorc-form-label">twitter:description</label><textarea asp-for="Setting.TwitterDescription" class="aorc-form-control" rows="2"></textarea></div>
+        </div>
+    </section>
+
+    <section class="aorc-card p-3 mb-3">
+        <h2 class="h6 fw-bold mb-3"><i class="bi bi-braces me-1 text-primary"></i> داده‌های ساختاریافته پزشکی (Schema.org JSON-LD)</h2>
+        <div class="row g-3">
+            <div class="col-md-6 aorc-form-group"><label asp-for="Setting.SchemaClinicName" class="aorc-form-label">نام مطب</label><input asp-for="Setting.SchemaClinicName" class="aorc-form-control" /></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="Setting.SchemaAlternateName" class="aorc-form-label">نام جایگزین (alternateName)</label><input asp-for="Setting.SchemaAlternateName" class="aorc-form-control" /></div>
+            <div class="col-12 aorc-form-group"><label asp-for="Setting.SchemaDescription" class="aorc-form-label">توضیح مطب در Schema</label><textarea asp-for="Setting.SchemaDescription" class="aorc-form-control" rows="2"></textarea></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="Setting.SchemaMedicalSpecialtiesCsv" class="aorc-form-label">تخصص‌ها (با کاما جدا شوند)</label><input asp-for="Setting.SchemaMedicalSpecialtiesCsv" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="Setting.SchemaAreaServedCsv" class="aorc-form-label">محدوده خدمات (با کاما)</label><input asp-for="Setting.SchemaAreaServedCsv" class="aorc-form-control" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="Setting.SchemaLatitude" class="aorc-form-label">عرض جغرافیایی</label><input asp-for="Setting.SchemaLatitude" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="Setting.SchemaLongitude" class="aorc-form-label">طول جغرافیایی</label><input asp-for="Setting.SchemaLongitude" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="Setting.SchemaOpeningTime" class="aorc-form-label">ساعت شروع (مثل 09:00)</label><input asp-for="Setting.SchemaOpeningTime" class="aorc-form-control" dir="ltr" placeholder="09:00" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="Setting.SchemaClosingTime" class="aorc-form-label">ساعت پایان (مثل 13:00)</label><input asp-for="Setting.SchemaClosingTime" class="aorc-form-control" dir="ltr" placeholder="13:00" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="Setting.SchemaPostalCode" class="aorc-form-label">کد پستی (اختیاری)</label><input asp-for="Setting.SchemaPostalCode" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-2 aorc-form-group"><label asp-for="Setting.SchemaPriceRange" class="aorc-form-label">بازه قیمت (مثل $$)</label><input asp-for="Setting.SchemaPriceRange" class="aorc-form-control" dir="ltr" /></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="Setting.SchemaReservationName" class="aorc-form-label">عنوان ReserveAction</label><input asp-for="Setting.SchemaReservationName" class="aorc-form-control" /></div>
+            <div class="col-md-6 aorc-form-group"><label asp-for="SameAsLines" class="aorc-form-label">لینک‌های sameAs (Nobat.ir، نظام پزشکی، نشان... هر خط یک لینک https)</label><textarea asp-for="SameAsLines" class="aorc-form-control" rows="3" dir="ltr"></textarea></div>
+        </div>
+    </section>
+
+    <section class="aorc-card p-3 mb-3">
+        <h2 class="h6 fw-bold mb-3"><i class="bi bi-robot me-1 text-primary"></i> تنظیمات robots.txt و sitemap.xml</h2>
+        <div class="row g-3">
+            <div class="col-md-8 aorc-form-group">
+                <label asp-for="Setting.RobotsTxtContent" class="aorc-form-label">محتوای robots.txt (مسیرهای پنل مدیریت به‌طور خودکار Disallow می‌شوند)</label>
+                <textarea asp-for="Setting.RobotsTxtContent" class="aorc-form-control" rows="5" dir="ltr"></textarea>
+            </div>
+            <div class="col-md-4">
+                <div class="aorc-form-group mb-3">
+                    <label asp-for="Setting.SitemapChangeFreq" class="aorc-form-label">Sitemap changefreq</label>
+                    <select asp-for="Setting.SitemapChangeFreq" class="form-select" dir="ltr">
+                        <option value="daily">daily</option>
+                        <option value="weekly">weekly</option>
+                        <option value="monthly">monthly</option>
+                        <option value="yearly">yearly</option>
+                    </select>
+                </div>
+                <div class="aorc-form-group">
+                    <label asp-for="Setting.SitemapPriority" class="aorc-form-label">Sitemap priority</label>
+                    <input asp-for="Setting.SitemapPriority" class="aorc-form-control" dir="ltr" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="aorc-card p-3 mb-3">
+        <h2 class="h6 fw-bold mb-2"><i class="bi bi-code-square me-1 text-success"></i> پیش‌نمایش زنده JSON-LD خروجی</h2>
+        <pre class="p-3 rounded border small mb-0" dir="ltr" style="max-height:300px;overflow:auto;background:var(--aorc-bg-body);">@Model.PreviewJsonLd</pre>
+    </section>
+
+    <div class="aorc-card p-3 d-flex gap-2">
+        <button type="submit" class="aorc-btn aorc-btn-primary"><i class="bi bi-save"></i> ذخیره تنظیمات سئو</button>
+        <a asp-controller="AdminDashboard" asp-action="Index" class="aorc-btn aorc-btn-outline">بازگشت</a>
+    </div>
+</form>

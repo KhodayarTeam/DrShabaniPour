@@ -1,0 +1,70 @@
+@model Table_SeoPage
+@{
+    ViewData["Title"] = Model.SeoPageID > 0 ? "ویرایش صفحه تخصصی سئو" : "ایجاد صفحه تخصصی سئو";
+}
+
+<section class="aorc-card p-3">
+    <h1 class="h5 fw-bold mb-3">@ViewData["Title"]</h1>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger py-2 px-3 small mb-3"><div asp-validation-summary="All" class="mb-0"></div></div>
+    }
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="SeoPageID" />
+        <div class="row g-3">
+            <div class="col-md-4 aorc-form-group">
+                <label asp-for="Slug" class="aorc-form-label">نامک انگلیسی URL <span class="required">*</span></label>
+                <input asp-for="Slug" class="aorc-form-control" dir="ltr" placeholder="thyroid-ahvaz" />
+                <span asp-validation-for="Slug" class="text-danger small"></span>
+            </div>
+            <div class="col-md-5 aorc-form-group">
+                <label asp-for="Title" class="aorc-form-label">عنوان کوتاه (منو/مسیر) <span class="required">*</span></label>
+                <input asp-for="Title" class="aorc-form-control" />
+            </div>
+            <div class="col-md-3 aorc-form-group">
+                <label asp-for="SortOrder" class="aorc-form-label">ترتیب</label>
+                <input asp-for="SortOrder" type="number" class="aorc-form-control" />
+            </div>
+            <div class="col-md-6 aorc-form-group">
+                <label asp-for="MetaTitle" class="aorc-form-label">Meta Title <span class="required">*</span></label>
+                <input asp-for="MetaTitle" class="aorc-form-control" />
+            </div>
+            <div class="col-md-6 aorc-form-group">
+                <label asp-for="Kicker" class="aorc-form-label">برچسب بالای عنوان</label>
+                <input asp-for="Kicker" class="aorc-form-control" />
+            </div>
+            <div class="col-12 aorc-form-group">
+                <label asp-for="H1Title" class="aorc-form-label">عنوان اصلی صفحه (H1) <span class="required">*</span></label>
+                <input asp-for="H1Title" class="aorc-form-control" />
+            </div>
+            <div class="col-12 aorc-form-group">
+                <label asp-for="MetaDescription" class="aorc-form-label">Meta Description <span class="required">*</span></label>
+                <textarea asp-for="MetaDescription" class="aorc-form-control" rows="2"></textarea>
+            </div>
+            <div class="col-12 aorc-form-group">
+                <label asp-for="Summary" class="aorc-form-label">خلاصه کوتاه زیر عنوان</label>
+                <textarea asp-for="Summary" class="aorc-form-control" rows="2"></textarea>
+            </div>
+            <div class="col-12 aorc-form-group">
+                <label asp-for="ContentHtml" class="aorc-form-label">محتوای HTML امن (تگ‌های مجاز: p, h2, h3, h4, ul, ol, li, strong, em, a, blockquote, table) <span class="required">*</span></label>
+                <textarea asp-for="ContentHtml" class="aorc-form-control" rows="10"></textarea>
+                <span class="text-muted small">تگ‌های خطرناک مانند <code>&lt;script&gt;</code> و <code>onclick</code> هنگام ذخیره به‌صورت خودکار حذف می‌شوند.</span>
+            </div>
+            <div class="col-md-8 aorc-form-group">
+                <label asp-for="CanonicalOverride" class="aorc-form-label">Canonical اختصاصی (اختیاری — در صورت خالی بودن خودکار ساخته می‌شود)</label>
+                <input asp-for="CanonicalOverride" class="aorc-form-control" dir="ltr" />
+            </div>
+            <div class="col-md-4 d-flex flex-column justify-content-end gap-2">
+                <div class="form-check"><input asp-for="IsPublished" class="form-check-input" /><label asp-for="IsPublished" class="form-check-label">منتشر شود (نمایش عمومی + sitemap.xml)</label></div>
+                <div class="form-check"><input asp-for="ShowInFooter" class="form-check-input" /><label asp-for="ShowInFooter" class="form-check-label">لینک در فوتر (مشروط به تیک تنظیمات اصلی)</label></div>
+            </div>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="aorc-btn aorc-btn-primary"><i class="bi bi-save"></i> ذخیره صفحه</button>
+            <a asp-action="Index" class="aorc-btn aorc-btn-outline">انصراف</a>
+        </div>
+    </form>
+</section>

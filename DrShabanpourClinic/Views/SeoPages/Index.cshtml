@@ -1,0 +1,52 @@
+@model List<Table_SeoPage>
+@{
+    ViewData["Title"] = "صفحات تخصصی سئو";
+    var dateConv = new ClsDateConvertor();
+}
+
+<section class="aorc-card p-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h1 class="h5 fw-bold mb-1"><i class="bi bi-file-earmark-richtext text-primary me-1"></i> صفحات تخصصی / مقالات سئو</h1>
+            <p class="text-muted small mb-0">صفحات «منتشرشده» به‌صورت خودکار وارد <code>sitemap.xml</code> می‌شوند. تا زمانی که در تنظیمات اصلی گزینه «نمایش در فوتر» را فعال نکنید، هیچ تغییری در صفحه اصلی ایجاد نمی‌شود.</p>
+        </div>
+        <a asp-action="Create" class="aorc-btn aorc-btn-new"><i class="bi bi-plus-lg"></i> ایجاد صفحه جدید</a>
+    </div>
+
+    <div class="aorc-table-wrapper">
+        <table class="aorc-table">
+            <thead>
+                <tr>
+                    <th>ترتیب</th>
+                    <th>نامک (URL)</th>
+                    <th>عنوان</th>
+                    <th>فوتر</th>
+                    <th>وضعیت</th>
+                    <th>آخرین تغییر</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>@p.SortOrder</td>
+                        <td dir="ltr"><code>/@p.Slug</code></td>
+                        <td class="fw-bold">@p.Title</td>
+                        <td>@(p.ShowInFooter ? "بله" : "خیر")</td>
+                        <td><span class="aorc-badge @(p.IsPublished ? "aorc-badge-success" : "aorc-badge-secondary")"><span class="aorc-badge-dot"></span>@(p.IsPublished ? "منتشرشده" : "پیشنویس")</span></td>
+                        <td dir="ltr">@dateConv.ToShamsi(p.UpdatedDate, true)</td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-1">
+                                <a asp-action="Preview" asp-route-id="@p.SeoPageID" target="_blank" rel="noopener" class="btn btn-sm btn-outline-info"><i class="bi bi-eye"></i> پیش‌نمایش</a>
+                                <a asp-action="Create" asp-route-id="@p.SeoPageID" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i> ویرایش</a>
+                                <form asp-action="TogglePublish" asp-route-id="@p.SeoPageID" method="post" class="m-0">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-warning" type="submit">@(p.IsPublished ? "پیشنویس" : "انتشار")</button></form>
+                                <form asp-action="Delete" asp-route-id="@p.SeoPageID" method="post" class="m-0" onsubmit="return confirm('آیا از حذف این صفحه مطمئن هستید؟');">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button></form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

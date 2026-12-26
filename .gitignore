@@ -1,0 +1,26 @@
+# Build & IDE
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+TestResults/
+
+# Secrets & Runtime Data (NEVER commit credentials or Data Protection keys!)
+App_Data/
+*.env
+appsettings.*.local.json
+
+# User Uploads (keep IIS hardening web.config)
+wwwroot/uploads/*
+!wwwroot/uploads/web.config
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

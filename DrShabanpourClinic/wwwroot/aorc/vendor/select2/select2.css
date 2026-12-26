@@ -1,0 +1,79 @@
+/* Local Select2 Searchable Combo Picker Styles */
+.aorc-combo-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.aorc-combo-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  background-color: #ffffff;
+  border: 1px solid var(--aorc-border);
+  border-radius: var(--aorc-radius-sm);
+  padding: 0.45rem 0.65rem;
+  font-size: var(--aorc-font-size-sm);
+  color: var(--aorc-text-primary);
+  transition: var(--aorc-transition);
+}
+
+.aorc-combo-display:focus,
+.aorc-combo-wrapper.open .aorc-combo-display {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.aorc-combo-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 1090;
+  background-color: #ffffff;
+  border: 1px solid var(--aorc-border);
+  border-radius: var(--aorc-radius-sm);
+  box-shadow: var(--aorc-shadow-lg);
+  margin-top: 4px;
+  display: none;
+  overflow: hidden;
+  direction: rtl;
+}
+
+.aorc-combo-wrapper.open .aorc-combo-dropdown {
+  display: block;
+}
+
+.aorc-combo-search-input {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: none;
+  border-bottom: 1px solid var(--aorc-border-light);
+  font-family: var(--aorc-font-family);
+  font-size: 0.78rem;
+  outline: none;
+  direction: rtl;
+}
+
+.aorc-combo-options {
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.aorc-combo-option {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: var(--aorc-transition);
+  color: var(--aorc-text-primary);
+}
+
+.aorc-combo-option:hover,
+.aorc-combo-option.selected {
+  background-color: #e0f2fe;
+  color: #0284c7;
+  font-weight: 600;
+}

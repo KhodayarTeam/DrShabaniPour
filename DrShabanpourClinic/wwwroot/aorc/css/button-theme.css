@@ -1,0 +1,431 @@
+ 
+html .btn.btn:not(:where(
+  .aorc-btn,
+  .aorc-pagination-btn,
+  .aorc-btn-icon,
+  [class*="aorc-btn-"],
+  .aorc-theme-toggle-btn,
+  .aorc-bell-btn,
+  .aorc-alert-bell-btn,
+  .aorc-field-icon,
+  .aorc-food-item-delete-btn,
+  .aorc-auth-prompt-link,
+  .btn-link,
+  .btn-outline-dashed-primary
+)) {
+  --aorc-admin-button-bg: var(--aorc-bg-surface, #ffffff);
+  --aorc-admin-button-border: var(--aorc-border, #cbd5e1);
+  --aorc-admin-button-color: var(--aorc-text-secondary, #475569);
+  --aorc-admin-button-hover-bg: var(--aorc-bg-body, #f8fafc);
+  --aorc-admin-button-hover-border: #94a3b8;
+  --aorc-admin-button-hover-color: var(--aorc-text-primary, #0f172a);
+  min-height: 33px;
+  height: 33px;
+  padding: 0.32rem 0.78rem;
+  border: 1px solid var(--aorc-admin-button-border);
+  border-radius: var(--aorc-radius, 8px);
+  background: var(--aorc-admin-button-bg);
+  color: var(--aorc-admin-button-color);
+  font-family: var(--aorc-font-family);
+  font-size: var(--aorc-font-size-base, 0.78rem);
+  font-weight: 600;
+  line-height: 1.25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+}
+
+:where(html[data-theme="dark"]) .btn.btn:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: rgba(255, 255, 255, 0.06);
+  --aorc-admin-button-border: rgba(255, 255, 255, 0.18);
+  --aorc-admin-button-color: #cbd5e1;
+  --aorc-admin-button-hover-bg: rgba(255, 255, 255, 0.1);
+  --aorc-admin-button-hover-border: rgba(255, 255, 255, 0.3);
+  --aorc-admin-button-hover-color: #ffffff;
+}
+
+html .btn.btn-primary:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: linear-gradient(135deg, var(--aorc-btn-search, #0284c7) 0%, var(--aorc-btn-search-hover, #0369a1) 100%);
+  --aorc-admin-button-border: var(--aorc-btn-search-hover, #0369a1);
+  --aorc-admin-button-color: #ffffff;
+  --aorc-admin-button-hover-bg: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+  --aorc-admin-button-hover-border: #075985;
+  --aorc-admin-button-hover-color: #ffffff;
+}
+
+html .btn.btn-success:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: linear-gradient(135deg, var(--aorc-btn-new, #059669) 0%, var(--aorc-btn-new-hover, #047857) 100%);
+  --aorc-admin-button-border: var(--aorc-btn-new-hover, #047857);
+  --aorc-admin-button-color: #ffffff;
+  --aorc-admin-button-hover-bg: linear-gradient(135deg, #047857 0%, #065f46 100%);
+  --aorc-admin-button-hover-border: #065f46;
+  --aorc-admin-button-hover-color: #ffffff;
+}
+
+html .btn.btn-danger:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: linear-gradient(135deg, var(--aorc-btn-close, #e11d48) 0%, var(--aorc-btn-close-hover, #be123c) 100%);
+  --aorc-admin-button-border: var(--aorc-btn-close-hover, #be123c);
+  --aorc-admin-button-color: #ffffff;
+  --aorc-admin-button-hover-bg: linear-gradient(135deg, #be123c 0%, #9f1239 100%);
+  --aorc-admin-button-hover-border: #9f1239;
+  --aorc-admin-button-hover-color: #ffffff;
+}
+
+html .btn.btn-warning:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  --aorc-admin-button-border: #b45309;
+  --aorc-admin-button-color: #ffffff;
+  --aorc-admin-button-hover-bg: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+  --aorc-admin-button-hover-border: #92400e;
+  --aorc-admin-button-hover-color: #ffffff;
+}
+
+html .btn.btn-info:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: linear-gradient(135deg, var(--aorc-info, #06b6d4) 0%, #0e7490 100%);
+  --aorc-admin-button-border: #0e7490;
+  --aorc-admin-button-color: #ffffff;
+  --aorc-admin-button-hover-bg: linear-gradient(135deg, #0e7490 0%, #155e75 100%);
+  --aorc-admin-button-hover-border: #155e75;
+  --aorc-admin-button-hover-color: #ffffff;
+}
+
+html .btn.btn-outline-primary:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: rgba(2, 132, 199, 0.04);
+  --aorc-admin-button-border: rgba(2, 132, 199, 0.55);
+  --aorc-admin-button-color: #0369a1;
+  --aorc-admin-button-hover-bg: rgba(2, 132, 199, 0.12);
+  --aorc-admin-button-hover-border: #0284c7;
+  --aorc-admin-button-hover-color: #075985;
+}
+
+html .btn.btn-outline-success:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: rgba(5, 150, 105, 0.04);
+  --aorc-admin-button-border: rgba(5, 150, 105, 0.55);
+  --aorc-admin-button-color: #047857;
+  --aorc-admin-button-hover-bg: rgba(5, 150, 105, 0.12);
+  --aorc-admin-button-hover-border: #059669;
+  --aorc-admin-button-hover-color: #065f46;
+}
+
+html .btn.btn-outline-danger:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: rgba(225, 29, 72, 0.035);
+  --aorc-admin-button-border: rgba(225, 29, 72, 0.5);
+  --aorc-admin-button-color: #be123c;
+  --aorc-admin-button-hover-bg: rgba(225, 29, 72, 0.12);
+  --aorc-admin-button-hover-border: #e11d48;
+  --aorc-admin-button-hover-color: #9f1239;
+}
+
+html .btn.btn-outline-warning:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: rgba(217, 119, 6, 0.04);
+  --aorc-admin-button-border: rgba(217, 119, 6, 0.5);
+  --aorc-admin-button-color: #92400e;
+  --aorc-admin-button-hover-bg: rgba(217, 119, 6, 0.12);
+  --aorc-admin-button-hover-border: #d97706;
+  --aorc-admin-button-hover-color: #78350f;
+}
+
+html .btn.btn-outline-info:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: rgba(6, 182, 212, 0.04);
+  --aorc-admin-button-border: rgba(6, 182, 212, 0.55);
+  --aorc-admin-button-color: #0e7490;
+  --aorc-admin-button-hover-bg: rgba(6, 182, 212, 0.12);
+  --aorc-admin-button-hover-border: #06b6d4;
+  --aorc-admin-button-hover-color: #155e75;
+}
+
+html .btn.btn-outline-secondary:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)),
+html .btn.btn-outline-light:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)),
+html .btn.btn-outline-dark:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)),
+html .btn.btn-secondary:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)),
+html .btn.btn-light:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)),
+html .btn.btn-dark:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: var(--aorc-bg-surface, #ffffff);
+  --aorc-admin-button-border: var(--aorc-border, #cbd5e1);
+  --aorc-admin-button-color: var(--aorc-text-secondary, #475569);
+  --aorc-admin-button-hover-bg: var(--aorc-bg-body, #f8fafc);
+  --aorc-admin-button-hover-border: #94a3b8;
+  --aorc-admin-button-hover-color: var(--aorc-text-primary, #0f172a);
+}
+
+html .btn.btn-sm.btn:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  min-height: 30px;
+  height: 30px;
+  padding: 0.22rem 0.62rem;
+  font-size: 0.76rem;
+}
+
+html .btn.btn-xs.btn:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  min-height: 26px;
+  height: 26px;
+  padding: 0.12rem 0.48rem;
+  font-size: 0.72rem;
+}
+
+html .btn.btn-lg.btn:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  min-height: 40px;
+  height: 40px;
+  padding: 0.5rem 1rem;
+  font-size: var(--aorc-font-size-lg, 0.88rem);
+}
+
+html[data-theme="dark"] .btn.btn-outline-primary:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: rgba(2, 132, 199, 0.12);
+  --aorc-admin-button-border: rgba(56, 189, 248, 0.45);
+  --aorc-admin-button-color: #7dd3fc;
+  --aorc-admin-button-hover-bg: rgba(2, 132, 199, 0.22);
+  --aorc-admin-button-hover-border: #38bdf8;
+  --aorc-admin-button-hover-color: #bae6fd;
+}
+
+html[data-theme="dark"] .btn.btn-outline-success:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: rgba(5, 150, 105, 0.12);
+  --aorc-admin-button-border: rgba(52, 211, 153, 0.42);
+  --aorc-admin-button-color: #6ee7b7;
+  --aorc-admin-button-hover-bg: rgba(5, 150, 105, 0.22);
+  --aorc-admin-button-hover-border: #34d399;
+  --aorc-admin-button-hover-color: #a7f3d0;
+}
+
+html[data-theme="dark"] .btn.btn-outline-danger:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: rgba(225, 29, 72, 0.12);
+  --aorc-admin-button-border: rgba(251, 113, 133, 0.42);
+  --aorc-admin-button-color: #fda4af;
+  --aorc-admin-button-hover-bg: rgba(225, 29, 72, 0.22);
+  --aorc-admin-button-hover-border: #fb7185;
+  --aorc-admin-button-hover-color: #fecdd3;
+}
+
+html[data-theme="dark"] .btn.btn-outline-warning:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: rgba(217, 119, 6, 0.12);
+  --aorc-admin-button-border: rgba(251, 191, 36, 0.42);
+  --aorc-admin-button-color: #fcd34d;
+  --aorc-admin-button-hover-bg: rgba(217, 119, 6, 0.22);
+  --aorc-admin-button-hover-border: #fbbf24;
+  --aorc-admin-button-hover-color: #fef3c7;
+}
+
+html[data-theme="dark"] .btn.btn-outline-info:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: rgba(6, 182, 212, 0.12);
+  --aorc-admin-button-border: rgba(103, 232, 249, 0.42);
+  --aorc-admin-button-color: #67e8f9;
+  --aorc-admin-button-hover-bg: rgba(6, 182, 212, 0.22);
+  --aorc-admin-button-hover-border: #67e8f9;
+  --aorc-admin-button-hover-color: #cffafe;
+}
+
+html[data-theme="dark"] .btn.btn-outline-secondary:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)),
+html[data-theme="dark"] .btn.btn-outline-light:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)),
+html[data-theme="dark"] .btn.btn-outline-dark:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)),
+html[data-theme="dark"] .btn.btn-secondary:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)),
+html[data-theme="dark"] .btn.btn-light:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)),
+html[data-theme="dark"] .btn.btn-dark:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  --aorc-admin-button-bg: rgba(255, 255, 255, 0.06);
+  --aorc-admin-button-border: rgba(255, 255, 255, 0.18);
+  --aorc-admin-button-color: #cbd5e1;
+  --aorc-admin-button-hover-bg: rgba(255, 255, 255, 0.1);
+  --aorc-admin-button-hover-border: rgba(255, 255, 255, 0.3);
+  --aorc-admin-button-hover-color: #ffffff;
+}
+
+html .btn.btn.btn:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  background: var(--aorc-admin-button-bg);
+  border-color: var(--aorc-admin-button-border);
+  border-radius: var(--aorc-radius, 8px) !important;
+  color: var(--aorc-admin-button-color) !important;
+}
+
+html .btn.btn.btn:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)):hover:not(:disabled, .disabled) {
+  background: var(--aorc-admin-button-hover-bg);
+  border-color: var(--aorc-admin-button-hover-border);
+  color: var(--aorc-admin-button-hover-color) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+}
+
+html .btn.btn.btn:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)):active:not(:disabled, .disabled) {
+  transform: translateY(0);
+}
+
+html .btn.btn.btn:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)):focus-visible {
+  outline: 2px solid rgba(2, 132, 199, 0.65);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+}
+
+html .btn.btn.btn:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)):disabled,
+html .btn.btn.btn:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)).disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+html .btn-group > .btn.btn.btn:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)):not(:first-child):not(:last-child) {
+  border-radius: 0 !important;
+}
+
+html .btn-group > .btn.btn.btn:first-child:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  border-top-right-radius: var(--aorc-radius, 8px) !important;
+  border-bottom-right-radius: var(--aorc-radius, 8px) !important;
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+html .btn-group > .btn.btn.btn:last-child:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  border-top-left-radius: var(--aorc-radius, 8px) !important;
+  border-bottom-left-radius: var(--aorc-radius, 8px) !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+html .btn-group > .btn.btn.btn:only-child:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  border-radius: var(--aorc-radius, 8px) !important;
+}
+
+html .btn.btn.btn.rounded-circle:not(:where(.aorc-btn, .aorc-pagination-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-theme-toggle-btn, .aorc-bell-btn, .aorc-alert-bell-btn, .aorc-field-icon, .aorc-food-item-delete-btn, .aorc-auth-prompt-link, .btn-outline-dashed-primary, .btn-link)) {
+  border-radius: 50% !important;
+}
+
+html .btn.btn-link:not(:where(.aorc-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-auth-prompt-link)) {
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--aorc-primary-accent, #2563eb);
+  box-shadow: none;
+  font-family: var(--aorc-font-family);
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  text-decoration: none;
+  transform: none;
+}
+
+html .btn.btn-link:not(:where(.aorc-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-auth-prompt-link)):hover:not(:disabled, .disabled) {
+  background: transparent;
+  color: var(--aorc-primary-hover, #1d4ed8);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  box-shadow: none;
+  transform: none;
+}
+
+html[data-theme="dark"] .btn.btn-link:not(:where(.aorc-btn, .aorc-btn-icon, [class*="aorc-btn-"], .aorc-auth-prompt-link)) {
+  color: #7dd3fc;
+}
+
+.aorc-icon-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  vertical-align: middle;
+}
+
+.aorc-action-icon-btn {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--aorc-icon-button-border, var(--aorc-border, #cbd5e1));
+  border-radius: 8px;
+  background: var(--aorc-icon-button-bg, var(--aorc-bg-surface, #ffffff));
+  color: var(--aorc-icon-button-color, var(--aorc-text-secondary, #475569));
+  font-family: var(--aorc-font-family);
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.aorc-action-icon-btn:hover:not(:disabled) {
+  background: var(--aorc-icon-button-hover-bg, var(--aorc-bg-body, #f8fafc));
+  border-color: var(--aorc-icon-button-hover-border, #94a3b8);
+  color: var(--aorc-icon-button-hover-color, var(--aorc-text-primary, #0f172a));
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
+  transform: translateY(-1px);
+}
+
+.aorc-action-icon-btn:focus-visible {
+  outline: 3px solid rgba(14, 165, 233, 0.3);
+  outline-offset: 2px;
+}
+
+.aorc-action-icon-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+.aorc-action-icon-btn-primary {
+  --aorc-icon-button-bg: rgba(14, 165, 233, 0.08);
+  --aorc-icon-button-border: rgba(14, 165, 233, 0.3);
+  --aorc-icon-button-color: var(--aorc-primary, #0284c7);
+  --aorc-icon-button-hover-bg: rgba(14, 165, 233, 0.16);
+  --aorc-icon-button-hover-border: rgba(14, 165, 233, 0.55);
+  --aorc-icon-button-hover-color: #0369a1;
+}
+
+.aorc-action-icon-btn-success {
+  --aorc-icon-button-bg: rgba(16, 185, 129, 0.08);
+  --aorc-icon-button-border: rgba(16, 185, 129, 0.3);
+  --aorc-icon-button-color: #059669;
+  --aorc-icon-button-hover-bg: rgba(16, 185, 129, 0.16);
+  --aorc-icon-button-hover-border: rgba(16, 185, 129, 0.55);
+  --aorc-icon-button-hover-color: #047857;
+}
+
+.aorc-action-icon-btn-danger {
+  --aorc-icon-button-bg: rgba(244, 63, 94, 0.07);
+  --aorc-icon-button-border: rgba(244, 63, 94, 0.28);
+  --aorc-icon-button-color: #e11d48;
+  --aorc-icon-button-hover-bg: rgba(244, 63, 94, 0.15);
+  --aorc-icon-button-hover-border: rgba(244, 63, 94, 0.5);
+  --aorc-icon-button-hover-color: #be123c;
+}
+
+html[data-theme="dark"] .aorc-action-icon-btn {
+  --aorc-icon-button-bg: rgba(255, 255, 255, 0.04);
+  --aorc-icon-button-border: rgba(148, 163, 184, 0.25);
+  --aorc-icon-button-color: #cbd5e1;
+  --aorc-icon-button-hover-bg: rgba(255, 255, 255, 0.09);
+  --aorc-icon-button-hover-border: rgba(148, 163, 184, 0.48);
+  --aorc-icon-button-hover-color: #f8fafc;
+}
+
+html[data-theme="dark"] .aorc-action-icon-btn-primary {
+  --aorc-icon-button-bg: rgba(56, 189, 248, 0.1);
+  --aorc-icon-button-border: rgba(56, 189, 248, 0.28);
+  --aorc-icon-button-color: #7dd3fc;
+  --aorc-icon-button-hover-bg: rgba(56, 189, 248, 0.18);
+  --aorc-icon-button-hover-border: rgba(56, 189, 248, 0.5);
+  --aorc-icon-button-hover-color: #bae6fd;
+}
+
+html[data-theme="dark"] .aorc-action-icon-btn-success {
+  --aorc-icon-button-bg: rgba(16, 185, 129, 0.1);
+  --aorc-icon-button-border: rgba(16, 185, 129, 0.3);
+  --aorc-icon-button-color: #6ee7b7;
+  --aorc-icon-button-hover-bg: rgba(16, 185, 129, 0.18);
+  --aorc-icon-button-hover-border: rgba(16, 185, 129, 0.52);
+  --aorc-icon-button-hover-color: #a7f3d0;
+}
+
+html[data-theme="dark"] .aorc-action-icon-btn-danger {
+  --aorc-icon-button-bg: rgba(244, 63, 94, 0.1);
+  --aorc-icon-button-border: rgba(244, 63, 94, 0.3);
+  --aorc-icon-button-color: #fda4af;
+  --aorc-icon-button-hover-bg: rgba(244, 63, 94, 0.19);
+  --aorc-icon-button-hover-border: rgba(244, 63, 94, 0.52);
+  --aorc-icon-button-hover-color: #fecdd3;
+}

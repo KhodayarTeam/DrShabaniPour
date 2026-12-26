@@ -1,0 +1,141 @@
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var currentUser = await UserManager.GetUserAsync(User);
+    var displayName = currentUser?.FullName ?? User.Identity?.Name ?? "مدیر سیستم";
+    var isAdmin = User.IsInRole("Admin");
+    var avatarChar = !string.IsNullOrWhiteSpace(displayName) ? displayName.Trim()[0].ToString() : "م";
+    string Active(string ctrl) => currentController.Equals(ctrl, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>@ViewData["Title"] - پنل مدیریت مطب دکتر شعبان‌پور فولادی</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="~/aorc/css/theme.css" asp-append-version="true" />
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('aorc_theme_mode') === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (_) { }
+        })();
+    </script>
+</head>
+<body>
+    <a class="aorc-skip-link" href="#aorc-main-content">رفتن به محتوای اصلی</a>
+    <div class="aorc-app-wrapper">
+        <div id="aorc-sidebar-backdrop" class="aorc-sidebar-backdrop"></div>
+        <div id="aorc-sidebar-host">
+            <aside class="aorc-sidebar">
+                <div class="aorc-sidebar-header">
+                    <a asp-controller="AdminDashboard" asp-action="Index" class="aorc-brand">
+                        <span class="aorc-brand-logo"><i class="bi bi-heart-pulse-fill"></i></span>
+                        <span class="aorc-brand-title">مدیریت مطب</span>
+                    </a>
+                </div>
+                <nav class="aorc-sidebar-menu" aria-label="منوی مدیریت">
+                    <div class="aorc-menu-group-wrapper mb-1">
+                        <div class="aorc-menu-group-title"><div><i class="bi bi-grid"></i><span>نمای کلی</span></div></div>
+                        <div class="aorc-menu-group-items">
+                            <a class="aorc-menu-item @Active("AdminDashboard")" asp-controller="AdminDashboard" asp-action="Index"><i class="bi bi-speedometer2"></i><span>پیشخوان</span></a>
+                            <a class="aorc-menu-item" href="/" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-left"></i><span>مشاهده سایت عمومی</span></a>
+                        </div>
+                    </div>
+
+                    <div class="aorc-menu-group-wrapper mb-1">
+                        <div class="aorc-menu-group-title"><div><i class="bi bi-layout-text-window"></i><span>محتوای سایت</span></div></div>
+                        <div class="aorc-menu-group-items">
+                            <a class="aorc-menu-item @Active("SiteSettings")" asp-controller="SiteSettings" asp-action="Index"><i class="bi bi-sliders"></i><span>تنظیمات و متون صفحه اصلی</span></a>
+                            <a class="aorc-menu-item @Active("NavItems")" asp-controller="NavItems" asp-action="Index"><i class="bi bi-list-nested"></i><span>منوها و لینک‌های فوتر</span></a>
+                            <a class="aorc-menu-item @Active("Services")" asp-controller="Services" asp-action="Index"><i class="bi bi-clipboard2-pulse"></i><span>خدمات تخصصی</span></a>
+                            <a class="aorc-menu-item @Active("Guidance")" asp-controller="Guidance" asp-action="Index"><i class="bi bi-check2-square"></i><span>علائم و نکات قبل مراجعه</span></a>
+                            <a class="aorc-menu-item @Active("WorkingDays")" asp-controller="WorkingDays" asp-action="Index"><i class="bi bi-calendar-week"></i><span>روزها و ساعات کاری</span></a>
+                            <a class="aorc-menu-item @Active("Faqs")" asp-controller="Faqs" asp-action="Index"><i class="bi bi-question-circle"></i><span>سوالات متداول</span></a>
+                            <a class="aorc-menu-item @Active("Media")" asp-controller="Media" asp-action="Index"><i class="bi bi-images"></i><span>رسانه و آیکون‌ها</span></a>
+                        </div>
+                    </div>
+
+                    <div class="aorc-menu-group-wrapper mb-1">
+                        <div class="aorc-menu-group-title"><div><i class="bi bi-graph-up-arrow"></i><span>سئو و صفحات تخصصی</span></div></div>
+                        <div class="aorc-menu-group-items">
+                            <a class="aorc-menu-item @Active("SeoSettings")" asp-controller="SeoSettings" asp-action="Index"><i class="bi bi-search"></i><span>سئو، اسکیما و نقشه سایت</span></a>
+                            <a class="aorc-menu-item @Active("SeoPages")" asp-controller="SeoPages" asp-action="Index"><i class="bi bi-file-earmark-richtext"></i><span>صفحات تخصصی سئو</span></a>
+                        </div>
+                    </div>
+
+                    <div class="aorc-menu-group-wrapper mb-1">
+                        <div class="aorc-menu-group-title"><div><i class="bi bi-shield-lock"></i><span>امنیت و حساب کاربری</span></div></div>
+                        <div class="aorc-menu-group-items">
+                            @if (isAdmin)
+                            {
+                                <a class="aorc-menu-item @Active("Users")" asp-controller="Users" asp-action="Index"><i class="bi bi-people"></i><span>مدیریت کاربران</span></a>
+                                <a class="aorc-menu-item @Active("AuditLogs")" asp-controller="AuditLogs" asp-action="Index"><i class="bi bi-journal-text"></i><span>لاگ ممیزی (Audit Log)</span></a>
+                            }
+                            <a class="aorc-menu-item @Active("Account")" asp-controller="Account" asp-action="ChangePassword"><i class="bi bi-key"></i><span>تغییر رمز عبور</span></a>
+                        </div>
+                    </div>
+                </nav>
+            </aside>
+        </div>
+
+        <div class="aorc-main-content">
+            <div id="aorc-header-host">
+                <header class="aorc-header">
+                    <div class="d-flex align-items-center gap-2" style="min-width: 0; flex: 1 1 auto;">
+                        <button class="aorc-toggle-btn" id="sidebarToggleBtn" type="button" aria-label="باز و بسته کردن منو">
+                            <i class="bi bi-list"></i>
+                        </button>
+                        <span class="fw-bold text-dark aorc-header-title">@(ViewData["Title"] ?? "پیشخوان مدیریت")</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 flex-shrink-0 aorc-header-actions">
+                        <button class="btn btn-sm btn-light border rounded-circle d-flex align-items-center justify-content-center aorc-theme-toggle-btn" id="aorcThemeToggleBtn" type="button" aria-label="تغییر پوسته" title="تغییر پوسته">
+                            <i class="bi bi-moon-stars-fill text-warning"></i>
+                        </button>
+                        <div class="d-none d-sm-flex flex-column text-end aorc-user-info-text" style="font-size: 0.78rem;">
+                            <span class="fw-bold text-dark">@displayName</span>
+                            <small class="text-muted">@(isAdmin ? "مدیر ارشد" : "ویرایشگر")</small>
+                        </div>
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm aorc-user-avatar">@avatarChar</div>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-danger" title="خروج امن">
+                                <i class="bi bi-box-arrow-left"></i>
+                                <span class="d-none d-md-inline">خروج</span>
+                            </button>
+                        </form>
+                    </div>
+                </header>
+            </div>
+
+            <main id="aorc-main-content" class="aorc-page-container" tabindex="-1">
+                <div class="aorc-page-content">
+                    <div id="aorcFallbackAlerts"></div>
+                    @RenderBody()
+                </div>
+            </main>
+
+            <div id="aorc-footer-host">
+                <footer class="aorc-footer">
+                    <span>وب‌سایت مطب دکتر مریم شعبان‌پور فولادی</span>
+                    <span>پنل مدیریت یکپارچه • ASP.NET Core 9</span>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <div id="aorc-modals-host"></div>
+    <script src="~/aorc/vendor/bootstrap/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
+    <script src="~/aorc/js/toast.js" asp-append-version="true"></script>
+    <script src="~/aorc/js/sidebar.js" asp-append-version="true"></script>
+    <script src="~/aorc/js/theme.js" asp-append-version="true"></script>
+    <partial name="_ToastPartial" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

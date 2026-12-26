@@ -1,0 +1,419 @@
+ 
+
+.jalali-calendar {
+  position: absolute;
+  width: 300px;
+  background: #ffffff;
+  border-radius: var(--aorc-radius-lg);
+  box-shadow: var(--aorc-shadow-lg);
+  border: 1px solid var(--aorc-border);
+  overflow: hidden;
+  z-index: 1099;
+  display: none;
+  direction: rtl;
+  font-family: var(--aorc-font-family);
+  font-size: var(--aorc-font-size-sm);
+  animation: calFade .18s ease-out;
+}
+
+@keyframes calFade {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+ 
+
+.jc-header {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #ffffff;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--aorc-font-family);
+}
+
+.jc-prev,
+.jc-next {
+  border: none;
+  background: rgba(255, 255, 255, .22);
+  color: #ffffff;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: var(--aorc-transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jc-prev:hover,
+.jc-next:hover {
+  background: rgba(255, 255, 255, .4);
+}
+
+.jc-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--aorc-font-family);
+}
+
+ 
+
+.jc-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #f8fafc;
+  border-bottom: 1px solid var(--aorc-border-light);
+  padding: 5px;
+  text-align: center;
+  color: var(--aorc-text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: var(--aorc-font-family);
+}
+
+.jc-week div:last-child {
+  color: #e11d48;
+  font-weight: 700;
+}
+
+.jc-body {
+  padding: 8px 10px;
+  min-height: 180px;
+  font-family: var(--aorc-font-family);
+}
+
+.jc-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  justify-items: center;
+}
+
+.jc-days div {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--aorc-text-primary);
+  transition: var(--aorc-transition);
+  font-family: var(--aorc-font-family);
+}
+
+.jc-days div:hover {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.jc-days .today {
+  background: #eff6ff;
+  border: 1px solid #0284c7;
+  color: #0284c7;
+  font-weight: 700;
+}
+
+.jc-days .selected {
+  background: #0284c7;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.jc-days .friday,
+.jc-days .holiday {
+  color: #e11d48;
+  font-weight: 700;
+}
+
+.jc-days .holiday {
+  position: relative;
+}
+
+.jc-days .holiday::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  background-color: #e11d48;
+  border-radius: 50%;
+}
+
+.jc-days .holiday:hover {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.jc-days .unofficial-holiday {
+  color: #d97706;
+  font-weight: 700;
+  position: relative;
+}
+
+.jc-days .unofficial-holiday::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  background-color: #d97706;
+  border-radius: 50%;
+}
+
+.jc-days .unofficial-holiday:hover {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+ 
+
+.jc-month-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  justify-items: center;
+}
+
+.jc-month-grid div {
+  width: 76px;
+  padding: 7px 0;
+  text-align: center;
+  border-radius: 6px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: var(--aorc-transition);
+  font-family: var(--aorc-font-family);
+}
+
+.jc-month-grid div:hover {
+  background: #e0f2fe;
+}
+
+.jc-month-grid .active {
+  background: #0284c7;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.jc-year-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+  justify-items: center;
+}
+
+.jc-year-grid div {
+  width: 58px;
+  padding: 6px 0;
+  border-radius: 6px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: var(--aorc-transition);
+  font-family: var(--aorc-font-family);
+}
+
+.jc-year-grid div:hover {
+  background: #e0f2fe;
+}
+
+.jc-year-grid .active {
+  background: #0284c7;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+ 
+
+.jc-footer {
+  border-top: 1px solid var(--aorc-border-light);
+  padding: 6px;
+  text-align: center;
+  background: #f8fafc;
+}
+
+.jc-footer button {
+  border: 1px solid var(--aorc-border);
+  background: #ffffff;
+  padding: 3px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--aorc-font-family);
+  font-size: 0.75rem;
+  transition: var(--aorc-transition);
+  color: var(--aorc-text-secondary);
+}
+
+.jc-footer button:hover {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+input.jalali-date {
+  font-family: var(--aorc-font-family);
+  cursor: pointer;
+}
+
+@media(max-width: 480px) {
+  .jalali-calendar {
+    width: 90vw;
+    left: 5vw !important;
+  }
+
+  .jc-days div {
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+  }
+}
+
+ 
+
+html[data-theme="dark"] .jalali-calendar,
+body.aorc-dark-mode .jalali-calendar {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-theme="dark"] .jc-header,
+body.aorc-dark-mode .jc-header {
+  background: linear-gradient(135deg, #1e40af, #1d4ed8) !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .jc-prev,
+html[data-theme="dark"] .jc-next,
+body.aorc-dark-mode .jc-prev,
+body.aorc-dark-mode .jc-next {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .jc-prev:hover,
+html[data-theme="dark"] .jc-next:hover,
+body.aorc-dark-mode .jc-prev:hover,
+body.aorc-dark-mode .jc-next:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+}
+
+html[data-theme="dark"] .jc-week,
+body.aorc-dark-mode .jc-week {
+  background: #0f172a !important;
+  border-bottom-color: #334155 !important;
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .jc-week div:last-child,
+body.aorc-dark-mode .jc-week div:last-child {
+  color: #f43f5e !important;
+}
+
+html[data-theme="dark"] .jc-body,
+body.aorc-dark-mode .jc-body {
+  background: #1e293b !important;
+}
+
+html[data-theme="dark"] .jc-days div,
+body.aorc-dark-mode .jc-days div {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .jc-days div:hover,
+body.aorc-dark-mode .jc-days div:hover {
+  background: #334155 !important;
+  color: #38bdf8 !important;
+}
+
+html[data-theme="dark"] .jc-days .today,
+body.aorc-dark-mode .jc-days .today {
+  background: rgba(56, 189, 248, 0.15) !important;
+  border: 1px solid #38bdf8 !important;
+  color: #38bdf8 !important;
+  font-weight: 700 !important;
+}
+
+html[data-theme="dark"] .jc-days .selected,
+body.aorc-dark-mode .jc-days .selected {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.6) !important;
+}
+
+html[data-theme="dark"] .jc-days .friday,
+body.aorc-dark-mode .jc-days .friday {
+  color: #fb7185 !important;
+}
+
+html[data-theme="dark"] .jc-month-grid div,
+html[data-theme="dark"] .jc-year-grid div,
+body.aorc-dark-mode .jc-month-grid div,
+body.aorc-dark-mode .jc-year-grid div {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+}
+
+html[data-theme="dark"] .jc-month-grid div:hover,
+html[data-theme="dark"] .jc-year-grid div:hover,
+body.aorc-dark-mode .jc-month-grid div:hover,
+body.aorc-dark-mode .jc-year-grid div:hover {
+  background: #334155 !important;
+  color: #38bdf8 !important;
+}
+
+html[data-theme="dark"] .jc-month-grid .active,
+html[data-theme="dark"] .jc-year-grid .active,
+body.aorc-dark-mode .jc-month-grid .active,
+body.aorc-dark-mode .jc-year-grid .active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .jc-footer,
+body.aorc-dark-mode .jc-footer {
+  background: #0f172a !important;
+  border-top-color: #334155 !important;
+}
+
+html[data-theme="dark"] .jc-footer button,
+body.aorc-dark-mode .jc-footer button {
+  background: #1e293b !important;
+  border-color: #475569 !important;
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .jc-footer button:hover,
+body.aorc-dark-mode .jc-footer button:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #2563eb !important;
+}
+
+ 
+@media (max-width: 575.98px) {
+  .jalali-calendar {
+    max-width: calc(100vw - 20px) !important;
+    width: 290px !important;
+    z-index: 1100 !important;
+  }
+}

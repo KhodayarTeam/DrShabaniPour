@@ -1,0 +1,550 @@
+@model HomePagePublicModel
+@{
+    Layout = null;
+    var s = Model.Site;
+    var seo = Model.Seo;
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@seo.SiteTitle</title>
+  <meta name="description" content="@seo.MetaDescription" />
+  @if (!string.IsNullOrWhiteSpace(seo.Author))
+  {
+    <meta name="author" content="@seo.Author" />
+  }
+  <meta name="robots" content="@seo.RobotsMetaContent" />
+  <meta name="theme-color" content="@seo.ThemeColor" />
+  <meta name="geo.placename" content="@seo.GeoPlacename" />
+  <link rel="canonical" href="@Model.AbsoluteBaseUrl" />
+  @if (!string.IsNullOrWhiteSpace(seo.GoogleSiteVerification))
+  {
+    <meta name="google-site-verification" content="@seo.GoogleSiteVerification" />
+  }
+
+  <link rel="icon" href="@s.FaviconIcoPath" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="@s.FaviconSvgPath" />
+  <link rel="apple-touch-icon" href="@s.AppleTouchIconPath" />
+
+  <meta property="og:type" content="@seo.OgType" />
+  <meta property="og:locale" content="@seo.OgLocale" />
+  <meta property="og:site_name" content="@seo.OgSiteName" />
+  <meta property="og:title" content="@seo.OgTitle" />
+  <meta property="og:description" content="@seo.OgDescription" />
+  <meta property="og:url" content="@Model.AbsoluteBaseUrl" />
+  <meta property="og:image" content="@Model.AbsoluteOgImageUrl" />
+  <meta property="og:image:alt" content="@s.OgImageAltText" />
+
+  <meta name="twitter:card" content="@seo.TwitterCard" />
+  <meta name="twitter:title" content="@seo.TwitterTitle" />
+  <meta name="twitter:description" content="@seo.TwitterDescription" />
+  <meta name="twitter:image" content="@Model.AbsoluteOgImageUrl" />
+
+  <link rel="preload" href="/aorc/fonts/Vazirmatn/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/aorc/fonts/Vazirmatn/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="~/css/clinic-public.css" asp-append-version="true" />
+
+  <script type="application/ld+json">@Html.Raw(Model.SchemaJsonLd)</script>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="صفحه اصلی @s.BrandTitle">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 100 108" width="34" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 12C33 15 30 24 35 31C40 37 52 38 61 34C69 30 71 22 65 16" stroke="#8F2986" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="42" cy="11" r="3" fill="#8F2986"/>
+            <circle cx="64" cy="15" r="3" fill="#8F2986"/>
+            <path d="M50 28L82 46V80L50 98L18 80V46L50 28Z" stroke="#8F2986" stroke-width="4.5" stroke-linejoin="round"/>
+            <circle cx="80" cy="40" r="10" fill="#FFFFFF" stroke="#7B247C" stroke-width="4"/>
+            <circle cx="80" cy="40" r="5" fill="#E2488B"/>
+            <path d="M46 56C43 49 36 47 33 53C30 60 32 72 38 75C43 77 46 72 47 67H53C54 72 57 77 62 75C68 72 70 60 67 53C64 47 57 49 54 56C52 59 48 59 46 56Z" fill="#FADCEB" stroke="#A6348C" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M39 56C38 61 38 66 40 70M61 56C62 61 62 66 60 70" stroke="#D168A4" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">@s.BrandTitle</span>
+          <span class="brand-sub">@s.BrandSubtitle</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        @foreach (var nav in Model.HeaderNavItems)
+        {
+          <li>
+            <a href="@(ClsSecurity.IsSafeUrl(nav.Url) ? nav.Url : "#")"
+               target="@(nav.OpenInNewTab ? "_blank" : null)"
+               rel="@(nav.OpenInNewTab ? "noopener noreferrer" : null)">@nav.Title</a>
+          </li>
+        }
+      </ul>
+
+      <div class="nav-actions">
+        <a href="tel:@s.PhonePrimary" class="btn btn-secondary"><span>@s.HeaderCallButtonText</span></a>
+        <a href="@s.BookingUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span>@s.HeaderBookButtonText</span></a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="منوی موبایل">
+      <div class="container">
+        <ul>
+          @foreach (var nav in Model.MobileNavItems)
+          {
+            <li>
+              <a href="@(ClsSecurity.IsSafeUrl(nav.Url) ? nav.Url : "#")"
+                 target="@(nav.OpenInNewTab ? "_blank" : null)"
+                 rel="@(nav.OpenInNewTab ? "noopener noreferrer" : null)">@nav.Title</a>
+            </li>
+          }
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-plus-bg" aria-hidden="true">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="plusPattern" width="140" height="140" patternUnits="userSpaceOnUse">
+              <path d="M35 20V40M25 30H45" stroke="#E7D4F1" stroke-width="7" stroke-linecap="round" />
+              <path d="M105 85V99M98 92H112" stroke="#F1DCF6" stroke-width="5" stroke-linecap="round" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#plusPattern)" />
+        </svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="pill-badge">شماره نظام پزشکی: <span class="ltr-num">@s.MedicalCouncilId</span></span>
+            @if (!string.IsNullOrWhiteSpace(s.HeroCityBadge))
+            {
+              <span class="pill-badge accent">@s.HeroCityBadge</span>
+            }
+          </div>
+
+          <h1 class="hero-title">@s.HeroTitlePrefix <span>@s.HeroTitleHighlight</span></h1>
+
+          <p class="hero-specialty">
+            <span>@s.HeroSpecialtyFirst</span>
+            @if (!string.IsNullOrWhiteSpace(s.HeroSpecialtySecond))
+            {
+              <span class="sep" aria-hidden="true"></span>
+              <span>@s.HeroSpecialtySecond</span>
+            }
+          </p>
+
+          <p class="hero-desc">@s.HeroDescription</p>
+
+          <div class="hero-cta-group">
+            <a href="@s.BookingUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>@s.HeroPrimaryCtaText</span>
+            </a>
+
+            <a href="#contact" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>@s.HeroSecondaryCtaText</span>
+            </a>
+          </div>
+
+          <div class="hero-meta-row">
+            <div class="hero-meta-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15 14" />
+              </svg>
+              <span>@s.HeroScheduleSummary</span>
+            </div>
+            <div class="hero-meta-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span class="ltr-num">@s.PhonePrimaryDisplay</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="clinic-summary-card" aria-label="اطلاعات سریع مطب">
+          <div class="card-emblem-header">
+            <div class="card-emblem-box">
+              <img src="@s.PortraitImagePath" alt="@s.PortraitAltText" class="doctor-portrait" width="@s.PortraitWidth" height="@s.PortraitHeight" loading="eager" decoding="async" />
+            </div>
+            <div>
+              <p class="card-emblem-title">@s.SummaryCardTitle</p>
+              <p class="card-emblem-sub">@s.SummaryCardSubtitle • نظام پزشکی <span class="ltr-num">@s.MedicalCouncilId</span></p>
+            </div>
+          </div>
+
+          <div class="info-list">
+            <div class="info-row">
+              <div class="info-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <rect x="3" y="4" width="18" height="18" rx="3" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <div>
+                <span class="info-label">روزهای کاری مطب</span>
+                <span class="info-value">@s.HeroScheduleSummary</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <span class="info-label">نشانی مطب</span>
+                <span class="info-value">@s.AddressText</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div>
+                <span class="info-label">تلفن‌های تماس مطب</span>
+                <div class="phone-pills">
+                  <a href="tel:@s.PhonePrimary" class="phone-chip ltr-num">@s.PhonePrimaryDisplay</a>
+                  @if (!string.IsNullOrWhiteSpace(s.PhoneSecondary))
+                  {
+                    <a href="tel:@s.PhoneSecondary" class="phone-chip ltr-num">@s.PhoneSecondaryDisplay</a>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="@s.BookingUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+            <span>@s.SummaryCardBookButtonText</span>
+          </a>
+        </aside>
+      </div>
+
+      <svg class="hero-wave-bottom" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,36 C320,84 620,6 960,42 C1180,65 1330,45 1440,26 L1440,90 L0,90 Z" fill="#F4EBF9" />
+        <path d="M0,54 C360,92 690,14 1020,52 C1220,74 1340,54 1440,38" fill="none" stroke="#D85B9D" stroke-width="2.5" stroke-opacity="0.45" />
+        <path d="M0,62 C360,95 720,24 1050,60 C1230,78 1350,62 1440,48 L1440,90 L0,90 Z" fill="#FFFFFF" />
+      </svg>
+    </section>
+
+    @if (s.ShowServicesSection)
+    {
+      <section class="section section-white" id="services">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">@s.ServicesKicker</span>
+            <h2 class="section-title">@s.ServicesTitle</h2>
+            <p class="section-subtitle">@s.ServicesSubtitle</p>
+          </div>
+
+          <div class="services-grid">
+            @foreach (var svc in Model.Services)
+            {
+              <article class="service-card">
+                <div class="service-icon" aria-hidden="true">@Html.Raw(ServiceIconCatalog.GetSvg(svc.IconKey))</div>
+                <h3>@svc.Title</h3>
+                <p>@svc.Description</p>
+                <div class="service-tags">
+                  @foreach (var tag in ClsSchemaBuilder.SplitCsv(svc.TagsCsv))
+                  {
+                    <span class="service-tag">@tag</span>
+                  }
+                </div>
+              </article>
+            }
+          </div>
+
+          @if (s.ShowPediatricNotice)
+          {
+            <div class="pediatric-notice" role="note" aria-label="توضیح ویژه مراجعین کودکان">
+              <div class="pediatric-notice-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </div>
+              <div>
+                <strong>@s.PediatricNoticeTitle</strong>
+                <p>@s.PediatricNoticeText</p>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    @if (s.ShowGuidanceSection)
+    {
+      <section class="section" id="guidance">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">@s.GuidanceKicker</span>
+            <h2 class="section-title">@s.GuidanceTitle</h2>
+            <p class="section-subtitle">@s.GuidanceSubtitle</p>
+          </div>
+
+          <div class="guidance-box">
+            <div class="panel-card">
+              <h3>@s.SymptomsCardTitle</h3>
+              <p>@s.SymptomsCardDescription</p>
+              <ul class="check-list">
+                @foreach (var item in Model.Symptoms)
+                {
+                  <li>
+                    <span class="check-dot" aria-hidden="true">@item.MarkerText</span>
+                    <span>@item.Text</span>
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <div class="panel-card highlight">
+              <h3>@s.TipsCardTitle</h3>
+              <p>@s.TipsCardDescription</p>
+              <ul class="check-list">
+                @foreach (var item in Model.PreVisitTips)
+                {
+                  <li>
+                    <span class="check-dot" aria-hidden="true">@item.MarkerText</span>
+                    <span>@item.Text</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (s.ShowBookingSection)
+    {
+      <section class="section section-white" id="booking">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">@s.BookingKicker</span>
+            <h2 class="section-title">@s.BookingTitle</h2>
+            <p class="section-subtitle">@s.BookingSubtitle</p>
+          </div>
+
+          <div class="booking-grid">
+            <div class="schedule-card">
+              <h3 style="margin: 0 0 0.4rem; color: var(--plum-950);">@s.ScheduleCardTitle</h3>
+              <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">@s.ScheduleCardSubtitle</p>
+
+              <div class="week-grid">
+                @foreach (var day in Model.WorkingDays)
+                {
+                  <div class="day-box active">
+                    <span class="day-name">@day.DayName</span>
+                    <span class="day-shift">@day.ShiftText</span>
+                  </div>
+                }
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8v4l2.5 2.5" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="info-label">@s.ScheduleCallLabel</span>
+                  <span class="info-value">
+                    در ساعات کاری می‌توانید با شماره‌های
+                    <a href="tel:@s.PhonePrimary" class="ltr-num" style="color: var(--plum-700);">@s.PhonePrimaryDisplay</a>
+                    @if (!string.IsNullOrWhiteSpace(s.PhoneSecondary))
+                    {
+                      <span> و </span>
+                      <a href="tel:@s.PhoneSecondary" class="ltr-num" style="color: var(--plum-700);">@s.PhoneSecondaryDisplay</a>
+                    }
+                    تماس بگیرید.
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="nobat-card">
+              <div>
+                <h3 style="margin: 0 0 0.4rem; color: var(--plum-950);">@s.BookingCardTitle</h3>
+                <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">@s.BookingCardSubtitle</p>
+
+                <div class="nobat-highlight">
+                  <div>
+                    <span class="info-label">@s.BookingCardPlatformLabel</span>
+                    <span class="nobat-domain">@s.BookingDomain</span>
+                  </div>
+                  <span class="pill-badge accent">@s.BookingCardBadgeText</span>
+                </div>
+
+                <p style="margin: 0 0 1.2rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.7;">@s.BookingCardNoticeText</p>
+              </div>
+
+              <div class="action-row">
+                <a href="@s.BookingUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex: 1 1 220px;">
+                  <span>@s.BookingCardPrimaryBtnText</span>
+                </a>
+                <a href="tel:@(string.IsNullOrWhiteSpace(s.PhoneSecondary) ? s.PhonePrimary : s.PhoneSecondary)" class="btn btn-secondary" style="flex: 1 1 160px;">
+                  <span>@s.BookingCardSecondaryBtnText</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (s.ShowFaqSection)
+    {
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">@s.FaqKicker</span>
+            <h2 class="section-title">@s.FaqTitle</h2>
+          </div>
+
+          <div class="faq-list">
+            @foreach (var faq in Model.Faqs)
+            {
+              <div class="faq-item @(faq.IsExpandedDefault ? "open" : "")">
+                <button type="button" class="faq-trigger" aria-expanded="@(faq.IsExpandedDefault ? "true" : "false")">
+                  <span>@faq.Question</span>
+                  <span class="faq-icon" aria-hidden="true">⌄</span>
+                </button>
+                <div class="faq-content">@faq.Answer</div>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (s.ShowContactSection)
+    {
+      <section class="section section-white" id="contact">
+        <div class="container">
+          <div class="contact-card">
+            <div>
+              <span class="section-kicker">@s.ContactKicker</span>
+              <h2 class="section-title" style="margin-bottom: 0.4rem;">@s.ContactTitle</h2>
+              <p class="section-subtitle">@s.ContactSubtitle</p>
+
+              <address class="address-box" id="clinicAddress">@s.AddressText</address>
+
+              <div class="action-row" style="margin-bottom: 1.25rem;">
+                <button type="button" class="btn btn-soft" id="copyAddressBtn">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span>کپی کردن آدرس</span>
+                </button>
+
+                <a href="@s.MapExternalUrl" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                    <line x1="9" y1="3" x2="9" y2="18" />
+                    <line x1="15" y1="6" x2="15" y2="21" />
+                  </svg>
+                  <span>@s.MapButtonText</span>
+                </a>
+              </div>
+
+              <div class="phone-pills">
+                <a href="tel:@s.PhonePrimary" class="phone-chip ltr-num">☎ @s.PhonePrimaryDisplay</a>
+                @if (!string.IsNullOrWhiteSpace(s.PhoneSecondary))
+                {
+                  <a href="tel:@s.PhoneSecondary" class="phone-chip ltr-num">📱 @s.PhoneSecondaryDisplay</a>
+                }
+              </div>
+            </div>
+
+            <div class="visual-map-card">
+              @if (ClsSecurity.IsAllowedMapEmbedUrl(s.MapEmbedUrl))
+              {
+                <iframe src="@s.MapEmbedUrl" title="@s.MapEmbedTitle" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width: 100%; height: 270px; border: 0; border-radius: 14px; display: block; background: var(--lilac-100);"></iframe>
+              }
+              <div style="padding: 0.85rem 0.35rem 0.25rem;">
+                <p style="margin: 0 0 0.75rem; color: var(--text-muted); font-size: 0.86rem;">@s.AddressShortCaption</p>
+                <a href="@s.MapExternalUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+                  <span>@s.MapSecondaryButtonText</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="font-size: 1.02rem;">@s.FooterBrandTitle</strong>
+          <div class="footer-sub">@s.FooterSubtitlePrefix <span class="ltr-num">@s.MedicalCouncilId</span></div>
+        </div>
+
+        <div class="footer-links">
+          @foreach (var nav in Model.FooterNavItems)
+          {
+            <a href="@(ClsSecurity.IsSafeUrl(nav.Url) ? nav.Url : "#")"
+               target="@(nav.OpenInNewTab ? "_blank" : null)"
+               rel="@(nav.OpenInNewTab ? "noopener noreferrer" : null)">@nav.Title</a>
+          }
+        </div>
+      </div>
+
+      @if (s.ShowSeoPagesInFooter && Model.FooterSeoPages.Count > 0)
+      {
+        <div class="footer-seo-links">
+          @foreach (var sp in Model.FooterSeoPages)
+          {
+            <a href="/@sp.Slug">@sp.Title</a>
+          }
+        </div>
+      }
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar" aria-label="دسترسی سریع موبایل">
+    <a href="@s.BookingUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary">@s.MobileStickyBookText</a>
+    <a href="tel:@s.PhonePrimary" class="btn btn-secondary">@s.MobileStickyCallText</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="~/js/clinic-public.js" asp-append-version="true" defer></script>
+</body>
+</html>
