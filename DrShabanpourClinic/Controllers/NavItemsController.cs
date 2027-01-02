@@ -53,20 +53,38 @@ namespace DrShabanpourClinic.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ToggleActive(long id)
+        public async Task<IActionResult> ToggleActive(long id, int? location)
         {
             var result = await _repo.ToggleActiveAsync(id);
             _toast.AddDbResult(TempData, result, "وضعیت نمایش تغییر کرد.");
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Index), new { location });
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Delete(long id)
+        public async Task<IActionResult> MoveOrder(long id, bool moveUp, int? location)
+        {
+            var result = await _repo.MoveOrderAsync(id, moveUp);
+            _toast.AddDbResult(TempData, result, "ترتیب چینش لینک منو به‌روزرسانی شد.");
+            return RedirectToAction(nameof(Index), new { location });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SaveOrders(Dictionary<long, int> orders, int? location)
+        {
+            var result = await _repo.UpdateOrdersAsync(orders);
+            _toast.AddDbResult(TempData, result, "ترتیب چینش لینک‌های منو ذخیره شد.");
+            return RedirectToAction(nameof(Index), new { location });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(long id, int? location)
         {
             var result = await _repo.DeleteAsync(id);
             _toast.AddDbResult(TempData, result, "لینک منو حذف شد.");
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Index), new { location });
         }
     }
 }

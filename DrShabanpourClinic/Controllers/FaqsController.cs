@@ -54,6 +54,24 @@ namespace DrShabanpourClinic.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        public async Task<IActionResult> MoveOrder(long id, bool moveUp)
+        {
+            var result = await _repo.MoveOrderAsync(id, moveUp);
+            _toast.AddDbResult(TempData, result, "ترتیب چینش سوال به‌روزرسانی شد.");
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SaveOrders(Dictionary<long, int> orders)
+        {
+            var result = await _repo.UpdateOrdersAsync(orders);
+            _toast.AddDbResult(TempData, result, "ترتیب چینش سوالات متداول ذخیره شد.");
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(long id)
         {
             var result = await _repo.DeleteAsync(id);

@@ -87,6 +87,50 @@ namespace DrShabanpourClinic.Repository.Service.NavItem
             return SaveChangesResult.Result.Save;
         }
 
+        public async Task<SaveChangesResult.Result> MoveOrderAsync(long id, bool moveUp)
+        {
+            var current = await _context.Table_NavItems.FirstOrDefaultAsync(x => x.NavItemID == id && !x.IsDelete);
+            if (current == null) return SaveChangesResult.Result.NotFound;
+
+            var items = await _context.Table_NavItems
+                .Where(x => !x.IsDelete && x.Location == current.Location)
+                .OrderBy(x => x.SortOrder).ThenBy(x => x.NavItemID)
+                .ToListAsync();
+
+            var idx = items.FindIndex(x => x.NavItemID == id);
+            var targetIdx = moveUp ? idx - 1 : idx + 1;
+            if (targetIdx < 0 || targetIdx >= items.Count) return SaveChangesResult.Result.Save;
+
+            (items[idx], items[targetIdx]) = (items[targetIdx], items[idx]);
+            for (int i = 0; i < items.Count; i++) items[i].SortOrder = i + 1;
+
+            await _context.SaveChangesAsync();
+            _siteCache.InvalidateAll();
+            await _auditLog.LogAsync(AuditActionType.Update, nameof(Table_NavItem), id.ToString(), $"جابه‌جایی ترتیب لینک منو «{items[targetIdx].Title}»");
+            return SaveChangesResult.Result.Save;
+        }
+
+        public async Task<SaveChangesResult.Result> UpdateOrdersAsync(Dictionary<long, int> orders)
+        {
+            if (orders == null || orders.Count == 0) return SaveChangesResult.Result.Error_IsNull;
+            var items = await _context.Table_NavItems.Where(x => !x.IsDelete).ToListAsync();
+            foreach (var item in items)
+            {
+                if (orders.TryGetValue(item.NavItemID, out var ord))
+                    item.SortOrder = Math.Clamp(ord, 1, 9999);
+            }
+            foreach (var group in items.GroupBy(x => x.Location))
+            {
+                var ordered = group.OrderBy(x => x.SortOrder).ThenBy(x => x.NavItemID).ToList();
+                for (int i = 0; i < ordered.Count; i++) ordered[i].SortOrder = i + 1;
+            }
+
+            await _context.SaveChangesAsync();
+            _siteCache.InvalidateAll();
+            await _auditLog.LogAsync(AuditActionType.Update, nameof(Table_NavItem), null, "ذخیره ترتیب چینش لینک‌های منو و فوتر");
+            return SaveChangesResult.Result.Save;
+        }
+
         public async Task<SaveChangesResult.Result> DeleteAsync(long id)
         {
             var entity = await _context.Table_NavItems.FirstOrDefaultAsync(x => x.NavItemID == id && !x.IsDelete);

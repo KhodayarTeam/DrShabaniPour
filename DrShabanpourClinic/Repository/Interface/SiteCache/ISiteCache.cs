@@ -1,4 +1,4 @@
-namespace DrShabanpourClinic.Repository.Interface.SiteCache
+﻿namespace DrShabanpourClinic.Repository.Interface.SiteCache
 {
     public interface ISiteCache
     {

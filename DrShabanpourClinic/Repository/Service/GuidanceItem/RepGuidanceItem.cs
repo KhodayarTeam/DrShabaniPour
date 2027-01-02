@@ -84,6 +84,50 @@ namespace DrShabanpourClinic.Repository.Service.GuidanceItem
             return SaveChangesResult.Result.Save;
         }
 
+        public async Task<SaveChangesResult.Result> MoveOrderAsync(long id, bool moveUp)
+        {
+            var current = await _context.Table_GuidanceItems.FirstOrDefaultAsync(x => x.GuidanceItemID == id && !x.IsDelete);
+            if (current == null) return SaveChangesResult.Result.NotFound;
+
+            var items = await _context.Table_GuidanceItems
+                .Where(x => !x.IsDelete && x.GroupType == current.GroupType)
+                .OrderBy(x => x.SortOrder).ThenBy(x => x.GuidanceItemID)
+                .ToListAsync();
+
+            var idx = items.FindIndex(x => x.GuidanceItemID == id);
+            var targetIdx = moveUp ? idx - 1 : idx + 1;
+            if (targetIdx < 0 || targetIdx >= items.Count) return SaveChangesResult.Result.Save;
+
+            (items[idx], items[targetIdx]) = (items[targetIdx], items[idx]);
+            for (int i = 0; i < items.Count; i++) items[i].SortOrder = i + 1;
+
+            await _context.SaveChangesAsync();
+            _siteCache.InvalidateAll();
+            await _auditLog.LogAsync(AuditActionType.Update, nameof(Table_GuidanceItem), id.ToString(), "جابه‌جایی ترتیب نمایش موارد راهنمای بیمار");
+            return SaveChangesResult.Result.Save;
+        }
+
+        public async Task<SaveChangesResult.Result> UpdateOrdersAsync(Dictionary<long, int> orders)
+        {
+            if (orders == null || orders.Count == 0) return SaveChangesResult.Result.Error_IsNull;
+            var items = await _context.Table_GuidanceItems.Where(x => !x.IsDelete).ToListAsync();
+            foreach (var item in items)
+            {
+                if (orders.TryGetValue(item.GuidanceItemID, out var ord))
+                    item.SortOrder = Math.Clamp(ord, 1, 9999);
+            }
+            foreach (var group in items.GroupBy(x => x.GroupType))
+            {
+                var ordered = group.OrderBy(x => x.SortOrder).ThenBy(x => x.GuidanceItemID).ToList();
+                for (int i = 0; i < ordered.Count; i++) ordered[i].SortOrder = i + 1;
+            }
+
+            await _context.SaveChangesAsync();
+            _siteCache.InvalidateAll();
+            await _auditLog.LogAsync(AuditActionType.Update, nameof(Table_GuidanceItem), null, "ذخیره ترتیب چینش موارد راهنمای بیمار");
+            return SaveChangesResult.Result.Save;
+        }
+
         public async Task<SaveChangesResult.Result> DeleteAsync(long id)
         {
             var entity = await _context.Table_GuidanceItems.FirstOrDefaultAsync(x => x.GuidanceItemID == id && !x.IsDelete);

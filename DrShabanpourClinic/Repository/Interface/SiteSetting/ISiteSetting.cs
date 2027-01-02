@@ -1,4 +1,4 @@
-using DrShabanpourClinic.Core.Enum;
+﻿using DrShabanpourClinic.Core.Enum;
 using DrShabanpourClinic.Models.DomainModel;
 
 namespace DrShabanpourClinic.Repository.Interface.SiteSetting

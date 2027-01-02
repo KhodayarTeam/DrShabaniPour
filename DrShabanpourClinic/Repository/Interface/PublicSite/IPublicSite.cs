@@ -1,4 +1,4 @@
-using DrShabanpourClinic.Models.PublicModel;
+﻿using DrShabanpourClinic.Models.PublicModel;
 
 namespace DrShabanpourClinic.Repository.Interface.PublicSite
 {

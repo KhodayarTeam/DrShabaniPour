@@ -3,68 +3,96 @@
     ViewData["Title"] = Model.SeoPageID > 0 ? "ویرایش صفحه تخصصی سئو" : "ایجاد صفحه تخصصی سئو";
 }
 
-<section class="aorc-card p-3">
-    <h1 class="h5 fw-bold mb-3">@ViewData["Title"]</h1>
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="SeoPageID" />
 
-    @if (!ViewData.ModelState.IsValid)
-    {
-        <div class="alert alert-danger py-2 px-3 small mb-3"><div asp-validation-summary="All" class="mb-0"></div></div>
-    }
+    <div class="row g-3">
+        <div class="col-12">
+            <section class="aorc-card p-3">
+                <div class="clinic-card-header">
+                    <div class="clinic-card-heading">
+                        <span class="clinic-card-heading-num"><i class="bi bi-file-earmark-richtext"></i></span>
+                        <div>
+                            <h1 class="h5 fw-bold mb-0">@ViewData["Title"]</h1>
+                            <p class="clinic-card-desc">در ۳ مرحله آدرس، متاتگ‌های سئو و محتوای صفحه را تکمیل کنید.</p>
+                        </div>
+                    </div>
+                </div>
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger py-2 px-3 small mb-3"><div asp-validation-summary="All" class="mb-0"></div></div>
+                }
+                <div class="clinic-step-bar">
+                    <a href="#sp-1" class="clinic-step-pill is-active"><span class="clinic-step-num">۱</span><span>نشانی و هویت صفحه</span></a>
+                    <a href="#sp-2" class="clinic-step-pill"><span class="clinic-step-num">۲</span><span>تنظیمات سئو و متاتگ‌ها</span></a>
+                    <a href="#sp-3" class="clinic-step-pill"><span class="clinic-step-num">۳</span><span>محتوا، ترتیب چینش و انتشار</span></a>
+                </div>
+            </section>
+        </div>
 
-    <form asp-action="Create" method="post">
-        @Html.AntiForgeryToken()
-        <input type="hidden" asp-for="SeoPageID" />
-        <div class="row g-3">
-            <div class="col-md-4 aorc-form-group">
-                <label asp-for="Slug" class="aorc-form-label">نامک انگلیسی URL <span class="required">*</span></label>
-                <input asp-for="Slug" class="aorc-form-control" dir="ltr" placeholder="thyroid-ahvaz" />
-                <span asp-validation-for="Slug" class="text-danger small"></span>
-            </div>
-            <div class="col-md-5 aorc-form-group">
-                <label asp-for="Title" class="aorc-form-label">عنوان کوتاه (منو/مسیر) <span class="required">*</span></label>
-                <input asp-for="Title" class="aorc-form-control" />
-            </div>
-            <div class="col-md-3 aorc-form-group">
-                <label asp-for="SortOrder" class="aorc-form-label">ترتیب</label>
-                <input asp-for="SortOrder" type="number" class="aorc-form-control" />
-            </div>
-            <div class="col-md-6 aorc-form-group">
-                <label asp-for="MetaTitle" class="aorc-form-label">Meta Title <span class="required">*</span></label>
-                <input asp-for="MetaTitle" class="aorc-form-control" />
-            </div>
-            <div class="col-md-6 aorc-form-group">
-                <label asp-for="Kicker" class="aorc-form-label">برچسب بالای عنوان</label>
-                <input asp-for="Kicker" class="aorc-form-control" />
-            </div>
-            <div class="col-12 aorc-form-group">
-                <label asp-for="H1Title" class="aorc-form-label">عنوان اصلی صفحه (H1) <span class="required">*</span></label>
-                <input asp-for="H1Title" class="aorc-form-control" />
-            </div>
-            <div class="col-12 aorc-form-group">
-                <label asp-for="MetaDescription" class="aorc-form-label">Meta Description <span class="required">*</span></label>
-                <textarea asp-for="MetaDescription" class="aorc-form-control" rows="2"></textarea>
-            </div>
-            <div class="col-12 aorc-form-group">
-                <label asp-for="Summary" class="aorc-form-label">خلاصه کوتاه زیر عنوان</label>
-                <textarea asp-for="Summary" class="aorc-form-control" rows="2"></textarea>
-            </div>
-            <div class="col-12 aorc-form-group">
-                <label asp-for="ContentHtml" class="aorc-form-label">محتوای HTML امن (تگ‌های مجاز: p, h2, h3, h4, ul, ol, li, strong, em, a, blockquote, table) <span class="required">*</span></label>
-                <textarea asp-for="ContentHtml" class="aorc-form-control" rows="10"></textarea>
-                <span class="text-muted small">تگ‌های خطرناک مانند <code>&lt;script&gt;</code> و <code>onclick</code> هنگام ذخیره به‌صورت خودکار حذف می‌شوند.</span>
-            </div>
-            <div class="col-md-8 aorc-form-group">
-                <label asp-for="CanonicalOverride" class="aorc-form-label">Canonical اختصاصی (اختیاری — در صورت خالی بودن خودکار ساخته می‌شود)</label>
-                <input asp-for="CanonicalOverride" class="aorc-form-control" dir="ltr" />
-            </div>
-            <div class="col-md-4 d-flex flex-column justify-content-end gap-2">
-                <div class="form-check"><input asp-for="IsPublished" class="form-check-input" /><label asp-for="IsPublished" class="form-check-label">منتشر شود (نمایش عمومی + sitemap.xml)</label></div>
-                <div class="form-check"><input asp-for="ShowInFooter" class="form-check-input" /><label asp-for="ShowInFooter" class="form-check-label">لینک در فوتر (مشروط به تیک تنظیمات اصلی)</label></div>
-            </div>
+        <div class="col-12" id="sp-1">
+            <section class="aorc-card p-3">
+                <div class="clinic-card-header">
+                    <div class="clinic-card-heading">
+                        <span class="clinic-card-heading-num">۱</span>
+                        <div><h2 class="h6 fw-bold mb-0">نشانی (Slug) و هویت صفحه</h2><p class="clinic-card-desc">آدرس URL انگلیسی صفحه و عنوان کوتاه آن</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-4 aorc-form-group"><label asp-for="Slug" class="aorc-form-label">نامک انگلیسی URL <span class="required">*</span></label><input asp-for="Slug" class="aorc-form-control" dir="ltr" placeholder="thyroid-ahvaz" /><span asp-validation-for="Slug" class="text-danger small"></span></div>
+                    <div class="col-md-5 aorc-form-group"><label asp-for="Title" class="aorc-form-label">عنوان کوتاه (منو/مسیر) <span class="required">*</span></label><input asp-for="Title" class="aorc-form-control" /></div>
+                    <div class="col-md-3 aorc-form-group"><label asp-for="Kicker" class="aorc-form-label">برچسب بالای عنوان</label><input asp-for="Kicker" class="aorc-form-control" /></div>
+                </div>
+            </section>
         </div>
-        <div class="d-flex gap-2 mt-3">
-            <button type="submit" class="aorc-btn aorc-btn-primary"><i class="bi bi-save"></i> ذخیره صفحه</button>
-            <a asp-action="Index" class="aorc-btn aorc-btn-outline">انصراف</a>
+
+        <div class="col-12" id="sp-2">
+            <section class="aorc-card p-3">
+                <div class="clinic-card-header">
+                    <div class="clinic-card-heading">
+                        <span class="clinic-card-heading-num">۲</span>
+                        <div><h2 class="h6 fw-bold mb-0">تنظیمات سئو و متاتگ‌ها</h2><p class="clinic-card-desc">عنوان گوگل، H1 اصلی صفحه، توضیحات متا و Canonical اختصاصی</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6 aorc-form-group"><label asp-for="MetaTitle" class="aorc-form-label">Meta Title <span class="required">*</span></label><input asp-for="MetaTitle" class="aorc-form-control" /></div>
+                    <div class="col-md-6 aorc-form-group"><label asp-for="H1Title" class="aorc-form-label">عنوان اصلی صفحه (H1) <span class="required">*</span></label><input asp-for="H1Title" class="aorc-form-control" /></div>
+                    <div class="col-12 aorc-form-group"><label asp-for="MetaDescription" class="aorc-form-label">Meta Description <span class="required">*</span></label><textarea asp-for="MetaDescription" class="aorc-form-control" rows="2"></textarea></div>
+                    <div class="col-12 aorc-form-group"><label asp-for="Summary" class="aorc-form-label">خلاصه کوتاه زیر عنوان</label><textarea asp-for="Summary" class="aorc-form-control" rows="2"></textarea></div>
+                    <div class="col-12 aorc-form-group"><label asp-for="CanonicalOverride" class="aorc-form-label">Canonical اختصاصی (اختیاری — در صورت خالی بودن خودکار ساخته می‌شود)</label><input asp-for="CanonicalOverride" class="aorc-form-control" dir="ltr" /></div>
+                </div>
+            </section>
         </div>
-    </form>
-</section>
+
+        <div class="col-12" id="sp-3">
+            <section class="aorc-card p-3">
+                <div class="clinic-card-header">
+                    <div class="clinic-card-heading">
+                        <span class="clinic-card-heading-num">۳</span>
+                        <div><h2 class="h6 fw-bold mb-0">محتوای HTML امن، ترتیب چینش و انتشار</h2><p class="clinic-card-desc">تگ‌های غیرمجاز (مثل script و onclick) هنگام ذخیره به‌صورت خودکار حذف می‌شوند.</p></div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-12 aorc-form-group">
+                        <label asp-for="ContentHtml" class="aorc-form-label">محتوای HTML امن <span class="required">*</span></label>
+                        <textarea asp-for="ContentHtml" class="aorc-form-control" rows="10"></textarea>
+                        <span class="clinic-form-hint">تگ‌های مجاز: p, h2, h3, h4, ul, ol, li, strong, em, a, blockquote, table</span>
+                    </div>
+                    <div class="col-md-3 aorc-form-group"><label asp-for="SortOrder" class="aorc-form-label">ترتیب چینش</label><input asp-for="SortOrder" type="number" min="1" max="9999" class="aorc-form-control" /></div>
+                    <div class="col-md-9 d-flex flex-wrap gap-4 align-items-end pb-2">
+                        <div class="form-check"><input asp-for="IsPublished" class="form-check-input" /><label asp-for="IsPublished" class="form-check-label">منتشر شود (نمایش عمومی + sitemap.xml)</label></div>
+                        <div class="form-check"><input asp-for="ShowInFooter" class="form-check-input" /><label asp-for="ShowInFooter" class="form-check-label">لینک در فوتر (مشروط به تیک تنظیمات اصلی)</label></div>
+                    </div>
+                </div>
+                <div class="clinic-action-bar mt-4 pt-3 border-top">
+                    <span class="small text-muted">می‌توانید قبل از انتشار، صفحه را با دکمه «پیش‌نمایش» بررسی کنید.</span>
+                    <div class="d-flex gap-2">
+                        <a asp-action="Index" class="aorc-btn aorc-btn-outline">انصراف</a>
+                        <button type="submit" class="aorc-btn aorc-btn-primary"><i class="bi bi-save"></i> ذخیره صفحه</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</form>

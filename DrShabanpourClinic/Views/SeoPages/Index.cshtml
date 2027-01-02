@@ -4,49 +4,93 @@
     var dateConv = new ClsDateConvertor();
 }
 
-<section class="aorc-card p-3">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <div>
-            <h1 class="h5 fw-bold mb-1"><i class="bi bi-file-earmark-richtext text-primary me-1"></i> صفحات تخصصی / مقالات سئو</h1>
-            <p class="text-muted small mb-0">صفحات «منتشرشده» به‌صورت خودکار وارد <code>sitemap.xml</code> می‌شوند. تا زمانی که در تنظیمات اصلی گزینه «نمایش در فوتر» را فعال نکنید، هیچ تغییری در صفحه اصلی ایجاد نمی‌شود.</p>
-        </div>
-        <a asp-action="Create" class="aorc-btn aorc-btn-new"><i class="bi bi-plus-lg"></i> ایجاد صفحه جدید</a>
+<form id="saveOrdersForm" asp-action="SaveOrders" method="post">@Html.AntiForgeryToken()</form>
+
+<div class="row g-3">
+    <div class="col-12">
+        <section class="aorc-card p-3">
+            <div class="clinic-card-header">
+                <div class="clinic-card-heading">
+                    <span class="clinic-card-heading-num">۱</span>
+                    <div>
+                        <h1 class="h5 fw-bold mb-0"><i class="bi bi-file-earmark-richtext text-primary me-1"></i> صفحات تخصصی / مقالات سئو</h1>
+                        <p class="clinic-card-desc">ترتیب چینش صفحات را تعیین کنید؛ صفحات منتشرشده خودکار در <code>sitemap.xml</code> و (در صورت فعال بودن گزینه فوتر) با همین ترتیب نمایش داده می‌شوند.</p>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" form="saveOrdersForm" class="aorc-btn aorc-btn-refresh"><i class="bi bi-sort-numeric-down"></i> ذخیره ترتیب چینش</button>
+                    <a asp-action="Create" class="aorc-btn aorc-btn-new"><i class="bi bi-plus-lg"></i> ایجاد صفحه جدید</a>
+                </div>
+            </div>
+            <div class="clinic-step-bar">
+                <span class="clinic-step-pill is-active"><span class="clinic-step-num">۱</span><span>ویرایش و تکمیل محتوا</span></span>
+                <span class="clinic-step-pill"><span class="clinic-step-num">۲</span><span>پیش‌نمایش قبل از انتشار</span></span>
+                <span class="clinic-step-pill"><span class="clinic-step-num">۳</span><span>مرتب‌سازی و انتشار نهایی</span></span>
+            </div>
+        </section>
     </div>
 
-    <div class="aorc-table-wrapper">
-        <table class="aorc-table">
-            <thead>
-                <tr>
-                    <th>ترتیب</th>
-                    <th>نامک (URL)</th>
-                    <th>عنوان</th>
-                    <th>فوتر</th>
-                    <th>وضعیت</th>
-                    <th>آخرین تغییر</th>
-                    <th>عملیات</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var p in Model)
-                {
-                    <tr>
-                        <td>@p.SortOrder</td>
-                        <td dir="ltr"><code>/@p.Slug</code></td>
-                        <td class="fw-bold">@p.Title</td>
-                        <td>@(p.ShowInFooter ? "بله" : "خیر")</td>
-                        <td><span class="aorc-badge @(p.IsPublished ? "aorc-badge-success" : "aorc-badge-secondary")"><span class="aorc-badge-dot"></span>@(p.IsPublished ? "منتشرشده" : "پیشنویس")</span></td>
-                        <td dir="ltr">@dateConv.ToShamsi(p.UpdatedDate, true)</td>
-                        <td>
-                            <div class="d-flex flex-wrap gap-1">
-                                <a asp-action="Preview" asp-route-id="@p.SeoPageID" target="_blank" rel="noopener" class="btn btn-sm btn-outline-info"><i class="bi bi-eye"></i> پیش‌نمایش</a>
-                                <a asp-action="Create" asp-route-id="@p.SeoPageID" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i> ویرایش</a>
-                                <form asp-action="TogglePublish" asp-route-id="@p.SeoPageID" method="post" class="m-0">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-warning" type="submit">@(p.IsPublished ? "پیشنویس" : "انتشار")</button></form>
-                                <form asp-action="Delete" asp-route-id="@p.SeoPageID" method="post" class="m-0" onsubmit="return confirm('آیا از حذف این صفحه مطمئن هستید؟');">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button></form>
-                            </div>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+    <div class="col-12">
+        <section class="aorc-card p-3">
+            <div class="clinic-card-header">
+                <div class="clinic-card-heading">
+                    <span class="clinic-card-heading-num">۲</span>
+                    <div><h2 class="h6 fw-bold mb-0">فهرست صفحات تخصصی (@Model.Count صفحه)</h2></div>
+                </div>
+            </div>
+            <div class="aorc-table-wrapper">
+                <table class="aorc-table">
+                    <thead>
+                        <tr>
+                            <th>ترتیب چینش</th>
+                            <th>نامک (URL)</th>
+                            <th>عنوان</th>
+                            <th>فوتر</th>
+                            <th>وضعیت</th>
+                            <th>آخرین تغییر</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            var p = Model[i];
+                            <tr>
+                                <td>
+                                    <div class="clinic-order-cell">
+                                        <input type="number" name="orders[@p.SeoPageID]" value="@p.SortOrder" min="1" max="9999" form="saveOrdersForm" class="aorc-form-control clinic-order-input" />
+                                        <form asp-action="MoveOrder" method="post" class="m-0">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@p.SeoPageID" />
+                                            <input type="hidden" name="moveUp" value="true" />
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary clinic-order-btn" disabled="@(i == 0)"><i class="bi bi-arrow-up"></i></button>
+                                        </form>
+                                        <form asp-action="MoveOrder" method="post" class="m-0">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@p.SeoPageID" />
+                                            <input type="hidden" name="moveUp" value="false" />
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary clinic-order-btn" disabled="@(i == Model.Count - 1)"><i class="bi bi-arrow-down"></i></button>
+                                        </form>
+                                    </div>
+                                </td>
+                                <td dir="ltr"><code>/@p.Slug</code></td>
+                                <td class="fw-bold">@p.Title</td>
+                                <td>@(p.ShowInFooter ? "بله" : "خیر")</td>
+                                <td><span class="aorc-badge @(p.IsPublished ? "aorc-badge-success" : "aorc-badge-secondary")"><span class="aorc-badge-dot"></span>@(p.IsPublished ? "منتشرشده" : "پیشنویس")</span></td>
+                                <td dir="ltr">@dateConv.ToShamsi(p.UpdatedDate, true)</td>
+                                <td>
+                                    <div class="d-flex flex-wrap gap-1">
+                                        <a asp-action="Preview" asp-route-id="@p.SeoPageID" target="_blank" rel="noopener" class="btn btn-sm btn-outline-info"><i class="bi bi-eye"></i> پیش‌نمایش</a>
+                                        <a asp-action="Create" asp-route-id="@p.SeoPageID" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i> ویرایش</a>
+                                        <form asp-action="TogglePublish" asp-route-id="@p.SeoPageID" method="post" class="m-0">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-warning" type="submit">@(p.IsPublished ? "پیشنویس" : "انتشار")</button></form>
+                                        <form asp-action="Delete" asp-route-id="@p.SeoPageID" method="post" class="m-0" onsubmit="return confirm('آیا از حذف این صفحه مطمئن هستید؟');">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button></form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </div>
-</section>
+</div>

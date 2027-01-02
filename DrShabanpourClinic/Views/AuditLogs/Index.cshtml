@@ -4,105 +4,98 @@
     var dateConv = new ClsDateConvertor();
     string ActionLabel(int t) => t switch
     {
-        1 => "ورود موفق",
-        2 => "ورود ناموفق",
-        3 => "قفل شدن حساب",
-        4 => "خروج",
-        5 => "تغییر رمز",
-        6 => "ایجاد",
-        7 => "ویرایش",
-        8 => "حذف",
-        9 => "تغییر وضعیت",
-        10 => "آپلود فایل",
-        11 => "پاک‌سازی کش",
-        12 => "ایجاد کاربر",
-        13 => "ویرایش کاربر",
-        14 => "مسدود/فعال کاربر",
-        _ => "نامشخص"
+        1 => "ورود موفق", 2 => "ورود ناموفق", 3 => "قفل شدن حساب", 4 => "خروج",
+        5 => "تغییر رمز", 6 => "ایجاد", 7 => "ویرایش", 8 => "حذف",
+        9 => "تغییر وضعیت", 10 => "آپلود فایل", 11 => "پاک‌سازی کش",
+        12 => "ایجاد کاربر", 13 => "ویرایش کاربر", 14 => "مسدود/فعال کاربر", _ => "نامشخص"
     };
 }
 
-<section class="aorc-card p-3 mb-3">
-    <h1 class="h5 fw-bold mb-3"><i class="bi bi-journal-text text-primary me-1"></i> لاگ ممیزی و رویدادهای امنیتی</h1>
-    <form asp-action="Index" method="get" class="aorc-search-panel">
-        <div class="aorc-search-fields">
-            <div class="aorc-form-group">
-                <label class="aorc-form-label" for="search">جست‌وجو</label>
-                <input id="search" name="search" value="@Model.Search" class="aorc-form-control" placeholder="کاربر، شرح، بخش یا IP" />
+<div class="row g-3">
+    <div class="col-12">
+        <section class="aorc-card p-3">
+            <div class="clinic-card-header">
+                <div class="clinic-card-heading">
+                    <span class="clinic-card-heading-num">۱</span>
+                    <div><h1 class="h5 fw-bold mb-0"><i class="bi bi-journal-text text-primary me-1"></i> جست‌وجو و فیلتر لاگ ممیزی</h1><p class="clinic-card-desc">بررسی تاریخچه ورودها، خطاهای امنیتی و تغییرات محتوایی پنل مدیریت</p></div>
+                </div>
             </div>
-            <div class="aorc-form-group">
-                <label class="aorc-form-label" for="actionType">نوع عملیات</label>
-                <select id="actionType" name="actionType" class="form-select">
-                    <option value="">همه</option>
-                    @foreach (AuditActionType val in System.Enum.GetValues(typeof(AuditActionType)))
-                    {
-                        <option value="@((int)val)" selected="@(Model.ActionTypeFilter == (int)val)">@ActionLabel((int)val)</option>
-                    }
-                </select>
-            </div>
-            <div class="aorc-form-group">
-                <label class="aorc-form-label" for="isSuccess">نتیجه</label>
-                <select id="isSuccess" name="isSuccess" class="form-select">
-                    <option value="">همه</option>
-                    <option value="true" selected="@(Model.SuccessFilter == true)">موفق</option>
-                    <option value="false" selected="@(Model.SuccessFilter == false)">ناموفق</option>
-                </select>
-            </div>
-        </div>
-        <div class="aorc-search-actions">
-            <button type="submit" class="aorc-btn aorc-btn-search"><i class="bi bi-search"></i> فیلتر</button>
-            <a asp-action="Index" class="aorc-btn aorc-btn-outline">پاک کردن</a>
-        </div>
-    </form>
-</section>
-
-<section class="aorc-card p-3">
-    <div class="small text-muted mb-2">مجموع رکوردها: <strong>@Model.TotalCount</strong></div>
-    <div class="aorc-table-wrapper">
-        <table class="aorc-table">
-            <thead>
-                <tr>
-                    <th>تاریخ (شمسی)</th>
-                    <th>کاربر</th>
-                    <th>عملیات</th>
-                    <th>بخش</th>
-                    <th>شرح</th>
-                    <th>IP</th>
-                    <th>وضعیت</th>
-                </tr>
-            </thead>
-            <tbody>
-                @if (Model.Items.Count == 0)
-                {
-                    <tr><td colspan="7" class="text-center text-muted py-3">رکوردی یافت نشد.</td></tr>
-                }
-                else
-                {
-                    foreach (var log in Model.Items)
-                    {
-                        <tr>
-                            <td dir="ltr">@dateConv.ToShamsiDateTimeSeconds(log.CreatedDate)</td>
-                            <td dir="ltr">@log.UserName</td>
-                            <td>@ActionLabel(log.ActionType)</td>
-                            <td>@log.EntityName</td>
-                            <td>@log.Summary</td>
-                            <td dir="ltr">@log.IpAddress</td>
-                            <td><span class="aorc-badge @(log.IsSuccess ? "aorc-badge-success" : "aorc-badge-danger")"><span class="aorc-badge-dot"></span>@(log.IsSuccess ? "موفق" : "ناموفق")</span></td>
-                        </tr>
-                    }
-                }
-            </tbody>
-        </table>
+            <form asp-action="Index" method="get" class="aorc-search-panel">
+                <div class="aorc-search-fields">
+                    <div class="aorc-form-group"><label class="aorc-form-label" for="search">جست‌وجو</label><input id="search" name="search" value="@Model.Search" class="aorc-form-control" placeholder="کاربر، شرح، بخش یا IP" /></div>
+                    <div class="aorc-form-group">
+                        <label class="aorc-form-label" for="actionType">نوع عملیات</label>
+                        <select id="actionType" name="actionType" class="form-select">
+                            <option value="">همه</option>
+                            @foreach (AuditActionType val in System.Enum.GetValues(typeof(AuditActionType)))
+                            {
+                                <option value="@((int)val)" selected="@(Model.ActionTypeFilter == (int)val)">@ActionLabel((int)val)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="aorc-form-group">
+                        <label class="aorc-form-label" for="isSuccess">نتیجه</label>
+                        <select id="isSuccess" name="isSuccess" class="form-select">
+                            <option value="">همه</option>
+                            <option value="true" selected="@(Model.SuccessFilter == true)">موفق</option>
+                            <option value="false" selected="@(Model.SuccessFilter == false)">ناموفق</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="aorc-search-actions">
+                    <button type="submit" class="aorc-btn aorc-btn-search"><i class="bi bi-search"></i> فیلتر</button>
+                    <a asp-action="Index" class="aorc-btn aorc-btn-outline">پاک کردن</a>
+                </div>
+            </form>
+        </section>
     </div>
 
-    @if (Model.TotalPages > 1)
-    {
-        <nav class="d-flex justify-content-center gap-1 mt-3">
-            @for (int i = 1; i <= Model.TotalPages; i++)
+    <div class="col-12">
+        <section class="aorc-card p-3">
+            <div class="clinic-card-header">
+                <div class="clinic-card-heading">
+                    <span class="clinic-card-heading-num">۲</span>
+                    <div><h2 class="h6 fw-bold mb-0">نتایج ثبت‌شده (مجموع: @Model.TotalCount رکورد)</h2></div>
+                </div>
+            </div>
+            <div class="aorc-table-wrapper">
+                <table class="aorc-table">
+                    <thead>
+                        <tr><th>تاریخ (شمسی)</th><th>کاربر</th><th>عملیات</th><th>بخش</th><th>شرح</th><th>IP</th><th>وضعیت</th></tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Items.Count == 0)
+                        {
+                            <tr><td colspan="7" class="text-center text-muted py-3">رکوردی یافت نشد.</td></tr>
+                        }
+                        else
+                        {
+                            foreach (var log in Model.Items)
+                            {
+                                <tr>
+                                    <td dir="ltr">@dateConv.ToShamsiDateTimeSeconds(log.CreatedDate)</td>
+                                    <td dir="ltr">@log.UserName</td>
+                                    <td>@ActionLabel(log.ActionType)</td>
+                                    <td>@log.EntityName</td>
+                                    <td>@log.Summary</td>
+                                    <td dir="ltr">@log.IpAddress</td>
+                                    <td><span class="aorc-badge @(log.IsSuccess ? "aorc-badge-success" : "aorc-badge-danger")"><span class="aorc-badge-dot"></span>@(log.IsSuccess ? "موفق" : "ناموفق")</span></td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @if (Model.TotalPages > 1)
             {
-                <a asp-action="Index" asp-route-page="@i" asp-route-search="@Model.Search" asp-route-actionType="@Model.ActionTypeFilter" asp-route-isSuccess="@Model.SuccessFilter"
-                   class="btn btn-sm @(i == Model.Page ? "btn-primary" : "btn-outline-secondary")">@i</a>
+                <nav class="d-flex justify-content-center gap-1 mt-3">
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <a asp-action="Index" asp-route-page="@i" asp-route-search="@Model.Search" asp-route-actionType="@Model.ActionTypeFilter" asp-route-isSuccess="@Model.SuccessFilter"
+                           class="btn btn-sm @(i == Model.Page ? "btn-primary" : "btn-outline-secondary")">@i</a>
+                    }
+                </nav>
             }
-        </nav>
-    }
-</section>
+        </section>
+    </div>
+</div>

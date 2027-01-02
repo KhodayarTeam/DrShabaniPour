@@ -14,100 +14,124 @@
     };
 }
 
-<section class="aorc-card p-3 mb-3">
-    <h1 class="h5 fw-bold mb-2"><i class="bi bi-cloud-upload text-primary me-1"></i> آپلود امن تصویر / آیکون</h1>
-    <p class="text-muted small mb-3">فرمت‌های مجاز: <code>jpg</code>، <code>jpeg</code>، <code>png</code>، <code>webp</code> (حداکثر ۲ مگابایت) و آیکون‌های <code>ico</code>، <code>svg</code> (حداکثر ۵۱۲ کیلوبایت). امضای باینری (Magic Bytes) و ساختار XML فایل SVG به‌صورت کامل بررسی می‌شوند.</p>
-
-    <form asp-action="Upload" method="post" enctype="multipart/form-data">
-        @Html.AntiForgeryToken()
-        <div class="row g-3 align-items-end">
-            <div class="col-md-5 aorc-form-group">
-                <label class="aorc-form-label" for="mediaFile">انتخاب فایل <span class="required">*</span></label>
-                <input id="mediaFile" name="file" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp,.ico,.svg" required />
+<div class="row g-3">
+    <div class="col-12">
+        <section class="aorc-card p-3">
+            <div class="clinic-card-header">
+                <div class="clinic-card-heading">
+                    <span class="clinic-card-heading-num">۱</span>
+                    <div>
+                        <h1 class="h5 fw-bold mb-0"><i class="bi bi-cloud-upload text-primary me-1"></i> آپلود امن تصویر / آیکون</h1>
+                        <p class="clinic-card-desc">فرمت‌های مجاز: <code>jpg</code>، <code>jpeg</code>، <code>png</code>، <code>webp</code> (حداکثر ۲MB) و آیکون‌های <code>ico</code>، <code>svg</code> (حداکثر ۵۱۲KB). بررسی Magic Bytes و ساختار XML فعال است.</p>
+                    </div>
+                </div>
             </div>
-            <div class="col-md-4 aorc-form-group">
-                <label class="aorc-form-label" for="purpose">تخصیص مستقیم به نقش</label>
-                <select id="purpose" name="purpose" class="form-select">
-                    <option value="0">فقط ذخیره در کتابخانه</option>
-                    <option value="1">تصویر پزشک (Portrait)</option>
-                    <option value="2">تصویر OG / اشتراک‌گذاری (پیشنهاد 1200×630)</option>
-                    <option value="3">Favicon ICO</option>
-                    <option value="4">Favicon SVG</option>
-                    <option value="5">Apple Touch Icon (180×180)</option>
-                </select>
-            </div>
-            <div class="col-md-3">
-                <button type="submit" class="aorc-btn aorc-btn-primary w-100 justify-content-center"><i class="bi bi-upload"></i> آپلود امن</button>
-            </div>
-        </div>
-    </form>
-</section>
-
-<section class="aorc-card p-3 mb-3">
-    <h2 class="h6 fw-bold mb-2">تصاویر فعال فعلی سایت</h2>
-    <div class="row g-3 small text-center">
-        <div class="col-6 col-md-2"><div class="border rounded p-2 h-100"><img src="@site.PortraitImagePath" alt="Portrait" style="height:64px;object-fit:cover;" class="mx-auto mb-1 rounded" /><div class="fw-bold">تصویر پزشک</div></div></div>
-        <div class="col-6 col-md-3"><div class="border rounded p-2 h-100"><img src="@site.OgImagePath" alt="OG" style="height:64px;object-fit:cover;" class="mx-auto mb-1 rounded" /><div class="fw-bold">تصویر OG / Twitter</div></div></div>
-        <div class="col-4 col-md-2"><div class="border rounded p-2 h-100"><img src="@site.FaviconIcoPath" alt="ICO" style="height:48px;" class="mx-auto mb-1" /><div class="fw-bold">favicon.ico</div></div></div>
-        <div class="col-4 col-md-2"><div class="border rounded p-2 h-100"><img src="@site.FaviconSvgPath" alt="SVG" style="height:48px;" class="mx-auto mb-1" /><div class="fw-bold">favicon.svg</div></div></div>
-        <div class="col-4 col-md-3"><div class="border rounded p-2 h-100"><img src="@site.AppleTouchIconPath" alt="Apple" style="height:64px;" class="mx-auto mb-1 rounded" /><div class="fw-bold">apple-touch-icon</div></div></div>
+            <form asp-action="Upload" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-5 aorc-form-group">
+                        <label class="aorc-form-label" for="mediaFile">انتخاب فایل <span class="required">*</span></label>
+                        <input id="mediaFile" name="file" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp,.ico,.svg" required />
+                    </div>
+                    <div class="col-md-4 aorc-form-group">
+                        <label class="aorc-form-label" for="purpose">تخصیص مستقیم به نقش</label>
+                        <select id="purpose" name="purpose" class="form-select">
+                            <option value="0">فقط ذخیره در کتابخانه</option>
+                            <option value="1">تصویر پزشک (Portrait)</option>
+                            <option value="2">تصویر OG / اشتراک‌گذاری (پیشنهاد 1200×630)</option>
+                            <option value="3">Favicon ICO</option>
+                            <option value="4">Favicon SVG</option>
+                            <option value="5">Apple Touch Icon (180×180)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="aorc-btn aorc-btn-primary w-100 justify-content-center"><i class="bi bi-upload"></i> آپلود امن</button>
+                    </div>
+                </div>
+            </form>
+        </section>
     </div>
-</section>
 
-<section class="aorc-card p-3">
-    <h2 class="h6 fw-bold mb-3">کتابخانه فایل‌ها (@Model.Items.Count)</h2>
-    <div class="aorc-table-wrapper">
-        <table class="aorc-table">
-            <thead>
-                <tr>
-                    <th>پیش‌نمایش</th>
-                    <th>نام فایل</th>
-                    <th>نقش فعلی</th>
-                    <th>نوع / حجم</th>
-                    <th>ابعاد</th>
-                    <th>تاریخ</th>
-                    <th>عملیات</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.Items)
-                {
-                    bool inUse = site.PortraitImagePath == item.RelativeUrl || site.OgImagePath == item.RelativeUrl ||
-                                 site.FaviconIcoPath == item.RelativeUrl || site.FaviconSvgPath == item.RelativeUrl ||
-                                 site.AppleTouchIconPath == item.RelativeUrl;
-                    <tr>
-                        <td><img src="@item.RelativeUrl" alt="@item.OriginalFileName" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--aorc-border);" /></td>
-                        <td dir="ltr"><small>@item.OriginalFileName</small><br /><code class="small">@item.RelativeUrl</code></td>
-                        <td>@PurposeLabel(item.Purpose) @if (inUse) { <span class="aorc-badge aorc-badge-success ms-1">در حال استفاده</span> }</td>
-                        <td dir="ltr"><small>@item.ContentType • @((item.FileSizeBytes / 1024.0).ToString("0.0")) KB</small></td>
-                        <td dir="ltr">@(item.Width.HasValue && item.Height.HasValue ? $"{item.Width}×{item.Height}" : "-")</td>
-                        <td dir="ltr">@dateConv.ToShamsi(item.UploadedDate, true)</td>
-                        <td>
-                            <div class="d-flex flex-wrap gap-1 align-items-center">
-                                <form asp-action="Assign" method="post" class="d-flex gap-1 m-0">
-                                    @Html.AntiForgeryToken()
-                                    <input type="hidden" name="id" value="@item.MediaFileID" />
-                                    <select name="purpose" class="form-select form-select-sm" style="width:130px;">
-                                        <option value="1">تصویر پزشک</option>
-                                        <option value="2">تصویر OG</option>
-                                        <option value="3">Favicon ICO</option>
-                                        <option value="4">Favicon SVG</option>
-                                        <option value="5">Apple Icon</option>
-                                    </select>
-                                    <button type="submit" class="btn btn-sm btn-outline-primary">اعمال</button>
-                                </form>
-                                @if (!inUse)
-                                {
-                                    <form asp-action="Delete" asp-route-id="@item.MediaFileID" method="post" class="m-0" onsubmit="return confirm('فایل حذف شود؟');">
-                                        @Html.AntiForgeryToken()
-                                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
-                                    </form>
-                                }
-                            </div>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+    <div class="col-12">
+        <section class="aorc-card p-3">
+            <div class="clinic-card-header">
+                <div class="clinic-card-heading">
+                    <span class="clinic-card-heading-num">۲</span>
+                    <div><h2 class="h6 fw-bold mb-0">تصاویر فعال فعلی سایت</h2><p class="clinic-card-desc">تصاویری که همین الان روی سایت عمومی نمایش داده می‌شوند.</p></div>
+                </div>
+            </div>
+            <div class="clinic-kpi-grid text-center small">
+                <div class="clinic-kpi-tile flex-column"><img src="@site.PortraitImagePath" alt="Portrait" style="height:64px;object-fit:cover;" class="rounded" /><div class="fw-bold">تصویر پزشک</div></div>
+                <div class="clinic-kpi-tile flex-column"><img src="@site.OgImagePath" alt="OG" style="height:64px;object-fit:cover;" class="rounded" /><div class="fw-bold">تصویر OG / Twitter</div></div>
+                <div class="clinic-kpi-tile flex-column"><img src="@site.FaviconIcoPath" alt="ICO" style="height:48px;" /><div class="fw-bold">favicon.ico</div></div>
+                <div class="clinic-kpi-tile flex-column"><img src="@site.FaviconSvgPath" alt="SVG" style="height:48px;" /><div class="fw-bold">favicon.svg</div></div>
+                <div class="clinic-kpi-tile flex-column"><img src="@site.AppleTouchIconPath" alt="Apple" style="height:64px;" class="rounded" /><div class="fw-bold">apple-touch-icon</div></div>
+            </div>
+        </section>
     </div>
-</section>
+
+    <div class="col-12">
+        <section class="aorc-card p-3">
+            <div class="clinic-card-header">
+                <div class="clinic-card-heading">
+                    <span class="clinic-card-heading-num">۳</span>
+                    <div><h2 class="h6 fw-bold mb-0">کتابخانه فایل‌ها و تخصیص نقش (@Model.Items.Count)</h2><p class="clinic-card-desc">فایل‌هایی که در حال استفاده هستند قابل حذف نیستند تا سایت دچار لینک شکسته نشود.</p></div>
+                </div>
+            </div>
+            <div class="aorc-table-wrapper">
+                <table class="aorc-table">
+                    <thead>
+                        <tr>
+                            <th>پیش‌نمایش</th>
+                            <th>نام فایل</th>
+                            <th>نقش فعلی</th>
+                            <th>نوع / حجم</th>
+                            <th>ابعاد</th>
+                            <th>تاریخ</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            bool inUse = site.PortraitImagePath == item.RelativeUrl || site.OgImagePath == item.RelativeUrl ||
+                                         site.FaviconIcoPath == item.RelativeUrl || site.FaviconSvgPath == item.RelativeUrl ||
+                                         site.AppleTouchIconPath == item.RelativeUrl;
+                            <tr>
+                                <td><img src="@item.RelativeUrl" alt="@item.OriginalFileName" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--aorc-border);" /></td>
+                                <td dir="ltr"><small>@item.OriginalFileName</small><br /><code class="small">@item.RelativeUrl</code></td>
+                                <td>@PurposeLabel(item.Purpose) @if (inUse) { <span class="aorc-badge aorc-badge-success ms-1">در حال استفاده</span> }</td>
+                                <td dir="ltr"><small>@item.ContentType • @((item.FileSizeBytes / 1024.0).ToString("0.0")) KB</small></td>
+                                <td dir="ltr">@(item.Width.HasValue && item.Height.HasValue ? $"{item.Width}×{item.Height}" : "-")</td>
+                                <td dir="ltr">@dateConv.ToShamsi(item.UploadedDate, true)</td>
+                                <td>
+                                    <div class="d-flex flex-wrap gap-1 align-items-center">
+                                        <form asp-action="Assign" method="post" class="d-flex gap-1 m-0">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.MediaFileID" />
+                                            <select name="purpose" class="form-select form-select-sm" style="width:130px;">
+                                                <option value="1">تصویر پزشک</option>
+                                                <option value="2">تصویر OG</option>
+                                                <option value="3">Favicon ICO</option>
+                                                <option value="4">Favicon SVG</option>
+                                                <option value="5">Apple Icon</option>
+                                            </select>
+                                            <button type="submit" class="btn btn-sm btn-outline-primary">اعمال</button>
+                                        </form>
+                                        @if (!inUse)
+                                        {
+                                            <form asp-action="Delete" asp-route-id="@item.MediaFileID" method="post" class="m-0" onsubmit="return confirm('فایل حذف شود؟');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                            </form>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>

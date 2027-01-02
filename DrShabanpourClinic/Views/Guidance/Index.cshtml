@@ -2,55 +2,107 @@
 @{
     ViewData["Title"] = "علائم و نکات قبل مراجعه";
     var gFilter = ViewData["GroupType"] as int?;
+    var grouped = Model.GroupBy(x => x.GroupType).OrderBy(g => g.Key).ToList();
 }
 
-<section class="aorc-card p-3">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-            <h1 class="h5 fw-bold mb-0"><i class="bi bi-check2-square text-primary me-1"></i> راهنمای بیماران</h1>
-            <a asp-action="Index" class="btn btn-sm @(gFilter == null ? "btn-primary" : "btn-outline-secondary")">همه</a>
-            <a asp-action="Index" asp-route-groupType="1" class="btn btn-sm @(gFilter == 1 ? "btn-primary" : "btn-outline-secondary")">علائم شایع</a>
-            <a asp-action="Index" asp-route-groupType="2" class="btn btn-sm @(gFilter == 2 ? "btn-primary" : "btn-outline-secondary")">نکات قبل از مراجعه</a>
-        </div>
-        <div class="d-flex gap-2">
-            <a asp-action="Create" asp-route-groupType="1" class="aorc-btn aorc-btn-new"><i class="bi bi-plus-lg"></i> افزودن علامت</a>
-            <a asp-action="Create" asp-route-groupType="2" class="aorc-btn aorc-btn-primary"><i class="bi bi-plus-lg"></i> افزودن نکته</a>
-        </div>
+<form id="saveOrdersForm" asp-action="SaveOrders" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="groupType" value="@gFilter" />
+</form>
+
+<div class="row g-3">
+    <div class="col-12">
+        <section class="aorc-card p-3">
+            <div class="clinic-card-header">
+                <div class="clinic-card-heading">
+                    <span class="clinic-card-heading-num">۱</span>
+                    <div>
+                        <h1 class="h5 fw-bold mb-0"><i class="bi bi-check2-square text-primary me-1"></i> راهنمای بیماران (علائم و نکات قبل از مراجعه)</h1>
+                        <p class="clinic-card-desc">ترتیب چینش هر گروه (علائم شایع / نکات قبل از مراجعه) به‌صورت مستقل مدیریت می‌شود.</p>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" form="saveOrdersForm" class="aorc-btn aorc-btn-refresh"><i class="bi bi-sort-numeric-down"></i> ذخیره ترتیب چینش</button>
+                    <a asp-action="Create" asp-route-groupType="1" class="aorc-btn aorc-btn-new"><i class="bi bi-plus-lg"></i> افزودن علامت</a>
+                    <a asp-action="Create" asp-route-groupType="2" class="aorc-btn aorc-btn-primary"><i class="bi bi-plus-lg"></i> افزودن نکته</a>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-action="Index" class="btn btn-sm @(gFilter == null ? "btn-primary" : "btn-outline-secondary")">همه گروه‌ها</a>
+                <a asp-action="Index" asp-route-groupType="1" class="btn btn-sm @(gFilter == 1 ? "btn-primary" : "btn-outline-secondary")">علائم شایع</a>
+                <a asp-action="Index" asp-route-groupType="2" class="btn btn-sm @(gFilter == 2 ? "btn-primary" : "btn-outline-secondary")">نکات قبل از مراجعه</a>
+            </div>
+        </section>
     </div>
 
-    <div class="aorc-table-wrapper">
-        <table class="aorc-table">
-            <thead>
-                <tr>
-                    <th>گروه</th>
-                    <th>ترتیب</th>
-                    <th>نشان</th>
-                    <th>متن</th>
-                    <th>وضعیت</th>
-                    <th>عملیات</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model)
-                {
-                    <tr>
-                        <td>@(item.GroupType == 1 ? "علائم شایع" : "نکات قبل مراجعه")</td>
-                        <td>@item.SortOrder</td>
-                        <td><span class="aorc-badge aorc-badge-secondary">@item.MarkerText</span></td>
-                        <td>@item.Text</td>
-                        <td>
-                            <span class="aorc-badge @(item.IsActive ? "aorc-badge-success" : "aorc-badge-secondary")"><span class="aorc-badge-dot"></span>@(item.IsActive ? "فعال" : "غیرفعال")</span>
-                        </td>
-                        <td>
-                            <div class="d-flex flex-wrap gap-1">
-                                <a asp-action="Create" asp-route-id="@item.GuidanceItemID" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
-                                <form asp-action="ToggleActive" asp-route-id="@item.GuidanceItemID" method="post" class="m-0">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-warning" type="submit">@(item.IsActive ? "مخفی" : "فعال")</button></form>
-                                <form asp-action="Delete" asp-route-id="@item.GuidanceItemID" method="post" class="m-0" onsubmit="return confirm('حذف شود؟');">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button></form>
-                            </div>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-</section>
+    @{ int stepNo = 2; }
+    @foreach (var grp in grouped)
+    {
+        var list = grp.OrderBy(x => x.SortOrder).ThenBy(x => x.GuidanceItemID).ToList();
+        var title = grp.Key == 1 ? "علائم شایع نیازمند بررسی تخصصی" : "نکات کاربردی پیش از مراجعه به مطب";
+        <div class="col-12">
+            <section class="aorc-card p-3">
+                <div class="clinic-card-header">
+                    <div class="clinic-card-heading">
+                        <span class="clinic-card-heading-num">@stepNo</span>
+                        <div>
+                            <h2 class="h6 fw-bold mb-0">@title (@list.Count مورد)</h2>
+                            <p class="clinic-card-desc">جابه‌جایی بالا/پایین فقط درون همین گروه انجام می‌شود.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="aorc-table-wrapper">
+                    <table class="aorc-table">
+                        <thead>
+                            <tr>
+                                <th>ترتیب چینش</th>
+                                <th>نشان</th>
+                                <th>متن</th>
+                                <th>وضعیت</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < list.Count; i++)
+                            {
+                                var item = list[i];
+                                <tr>
+                                    <td>
+                                        <div class="clinic-order-cell">
+                                            <input type="number" name="orders[@item.GuidanceItemID]" value="@item.SortOrder" min="1" max="9999" form="saveOrdersForm" class="aorc-form-control clinic-order-input" />
+                                            <form asp-action="MoveOrder" method="post" class="m-0">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.GuidanceItemID" />
+                                                <input type="hidden" name="moveUp" value="true" />
+                                                <input type="hidden" name="groupType" value="@gFilter" />
+                                                <button type="submit" class="btn btn-sm btn-outline-secondary clinic-order-btn" title="بالا" disabled="@(i == 0)"><i class="bi bi-arrow-up"></i></button>
+                                            </form>
+                                            <form asp-action="MoveOrder" method="post" class="m-0">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.GuidanceItemID" />
+                                                <input type="hidden" name="moveUp" value="false" />
+                                                <input type="hidden" name="groupType" value="@gFilter" />
+                                                <button type="submit" class="btn btn-sm btn-outline-secondary clinic-order-btn" title="پایین" disabled="@(i == list.Count - 1)"><i class="bi bi-arrow-down"></i></button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                    <td><span class="aorc-badge aorc-badge-secondary">@item.MarkerText</span></td>
+                                    <td>@item.Text</td>
+                                    <td><span class="aorc-badge @(item.IsActive ? "aorc-badge-success" : "aorc-badge-secondary")"><span class="aorc-badge-dot"></span>@(item.IsActive ? "فعال" : "غیرفعال")</span></td>
+                                    <td>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <a asp-action="Create" asp-route-id="@item.GuidanceItemID" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                                            <form asp-action="ToggleActive" method="post" class="m-0">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@item.GuidanceItemID" /><input type="hidden" name="groupType" value="@gFilter" /><button class="btn btn-sm btn-outline-warning" type="submit">@(item.IsActive ? "مخفی" : "فعال")</button></form>
+                                            <form asp-action="Delete" method="post" class="m-0" onsubmit="return confirm('حذف شود؟');">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@item.GuidanceItemID" /><input type="hidden" name="groupType" value="@gFilter" /><button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button></form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        stepNo++;
+    }
+</div>

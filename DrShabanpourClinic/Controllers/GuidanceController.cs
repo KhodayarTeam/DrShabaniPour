@@ -57,20 +57,38 @@ namespace DrShabanpourClinic.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ToggleActive(long id)
+        public async Task<IActionResult> ToggleActive(long id, int? groupType)
         {
             var result = await _guidanceRepo.ToggleActiveAsync(id);
             _toast.AddDbResult(TempData, result, "وضعیت نمایش تغییر کرد.");
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Index), new { groupType });
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Delete(long id)
+        public async Task<IActionResult> MoveOrder(long id, bool moveUp, int? groupType)
+        {
+            var result = await _guidanceRepo.MoveOrderAsync(id, moveUp);
+            _toast.AddDbResult(TempData, result, "ترتیب چینش مورد راهنما به‌روزرسانی شد.");
+            return RedirectToAction(nameof(Index), new { groupType });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SaveOrders(Dictionary<long, int> orders, int? groupType)
+        {
+            var result = await _guidanceRepo.UpdateOrdersAsync(orders);
+            _toast.AddDbResult(TempData, result, "ترتیب چینش موارد راهنما ذخیره شد.");
+            return RedirectToAction(nameof(Index), new { groupType });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(long id, int? groupType)
         {
             var result = await _guidanceRepo.DeleteAsync(id);
             _toast.AddDbResult(TempData, result, "مورد حذف شد.");
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Index), new { groupType });
         }
     }
 }

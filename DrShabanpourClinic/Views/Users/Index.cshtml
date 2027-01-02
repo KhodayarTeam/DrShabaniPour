@@ -4,65 +4,62 @@
     var dateConv = new ClsDateConvertor();
 }
 
-<section class="aorc-card p-3">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <h1 class="h5 fw-bold mb-0"><i class="bi bi-people text-primary me-1"></i> کاربران پنل مدیریت</h1>
-        <a asp-action="Create" class="aorc-btn aorc-btn-new"><i class="bi bi-person-plus"></i> افزودن کاربر جدید</a>
+<div class="row g-3">
+    <div class="col-12">
+        <section class="aorc-card p-3">
+            <div class="clinic-card-header">
+                <div class="clinic-card-heading">
+                    <span class="clinic-card-heading-num">۱</span>
+                    <div><h1 class="h5 fw-bold mb-0"><i class="bi bi-people text-primary me-1"></i> مدیریت کاربران پنل</h1><p class="clinic-card-desc">ایجاد حساب ویرایشگر یا مدیر ارشد، بازنشانی رمز عبور و مدیریت قفل حساب‌ها</p></div>
+                </div>
+                <a asp-action="Create" class="aorc-btn aorc-btn-new"><i class="bi bi-person-plus"></i> افزودن کاربر جدید</a>
+            </div>
+        </section>
     </div>
 
-    <div class="aorc-table-wrapper">
-        <table class="aorc-table">
-            <thead>
-                <tr>
-                    <th>نام کاربری</th>
-                    <th>نام کامل</th>
-                    <th>ایمیل</th>
-                    <th>نقش</th>
-                    <th>آخرین ورود</th>
-                    <th>وضعیت</th>
-                    <th>عملیات</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var u in Model)
-                {
-                    <tr>
-                        <td dir="ltr" class="fw-bold">@u.UserName</td>
-                        <td>@u.FullName</td>
-                        <td dir="ltr">@u.Email</td>
-                        <td><span class="aorc-badge @(u.Role == "Admin" ? "aorc-badge-danger" : "aorc-badge-secondary")">@(u.Role == "Admin" ? "مدیر ارشد" : "ویرایشگر")</span></td>
-                        <td dir="ltr">@(u.LastLoginDate.HasValue ? dateConv.ToShamsi(u.LastLoginDate.Value, true) : "-")</td>
-                        <td>
-                            @if (u.IsLockedOut)
-                            {
-                                <span class="aorc-badge aorc-badge-danger"><span class="aorc-badge-dot"></span>قفل موقت</span>
-                            }
-                            else if (!u.IsActive)
-                            {
-                                <span class="aorc-badge aorc-badge-secondary"><span class="aorc-badge-dot"></span>غیرفعال</span>
-                            }
-                            else if (u.MustChangePassword)
-                            {
-                                <span class="aorc-badge aorc-badge-secondary"><span class="aorc-badge-dot"></span>نیازمند تغییر رمز</span>
-                            }
-                            else
-                            {
-                                <span class="aorc-badge aorc-badge-success"><span class="aorc-badge-dot"></span>فعال</span>
-                            }
-                        </td>
-                        <td>
-                            <div class="d-flex flex-wrap gap-1">
-                                <a asp-action="ResetPassword" asp-route-id="@u.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-key"></i> رمز جدید</a>
-                                @if (u.IsLockedOut)
-                                {
-                                    <form asp-action="Unlock" asp-route-id="@u.Id" method="post" class="m-0">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-success" type="submit">رفع قفل</button></form>
-                                }
-                                <form asp-action="ToggleActive" asp-route-id="@u.Id" method="post" class="m-0">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-warning" type="submit">@(u.IsActive ? "غیرفعال" : "فعال")</button></form>
-                            </div>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+    <div class="col-12">
+        <section class="aorc-card p-3">
+            <div class="clinic-card-header">
+                <div class="clinic-card-heading">
+                    <span class="clinic-card-heading-num">۲</span>
+                    <div><h2 class="h6 fw-bold mb-0">فهرست کاربران (@Model.Count نفر)</h2></div>
+                </div>
+            </div>
+            <div class="aorc-table-wrapper">
+                <table class="aorc-table">
+                    <thead>
+                        <tr><th>نام کاربری</th><th>نام کامل</th><th>ایمیل</th><th>نقش</th><th>آخرین ورود</th><th>وضعیت</th><th>عملیات</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var u in Model)
+                        {
+                            <tr>
+                                <td dir="ltr" class="fw-bold">@u.UserName</td>
+                                <td>@u.FullName</td>
+                                <td dir="ltr">@u.Email</td>
+                                <td><span class="aorc-badge @(u.Role == "Admin" ? "aorc-badge-danger" : "aorc-badge-secondary")">@(u.Role == "Admin" ? "مدیر ارشد" : "ویرایشگر")</span></td>
+                                <td dir="ltr">@(u.LastLoginDate.HasValue ? dateConv.ToShamsi(u.LastLoginDate.Value, true) : "-")</td>
+                                <td>
+                                    @if (u.IsLockedOut) { <span class="aorc-badge aorc-badge-danger"><span class="aorc-badge-dot"></span>قفل موقت</span> }
+                                    else if (!u.IsActive) { <span class="aorc-badge aorc-badge-secondary"><span class="aorc-badge-dot"></span>غیرفعال</span> }
+                                    else if (u.MustChangePassword) { <span class="aorc-badge aorc-badge-secondary"><span class="aorc-badge-dot"></span>نیازمند تغییر رمز</span> }
+                                    else { <span class="aorc-badge aorc-badge-success"><span class="aorc-badge-dot"></span>فعال</span> }
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-wrap gap-1">
+                                        <a asp-action="ResetPassword" asp-route-id="@u.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-key"></i> رمز جدید</a>
+                                        @if (u.IsLockedOut)
+                                        {
+                                            <form asp-action="Unlock" asp-route-id="@u.Id" method="post" class="m-0">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-success" type="submit">رفع قفل</button></form>
+                                        }
+                                        <form asp-action="ToggleActive" asp-route-id="@u.Id" method="post" class="m-0">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-warning" type="submit">@(u.IsActive ? "غیرفعال" : "فعال")</button></form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </div>
-</section>
+</div>

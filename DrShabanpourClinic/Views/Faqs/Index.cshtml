@@ -3,43 +3,90 @@
     ViewData["Title"] = "سوالات متداول";
 }
 
-<section class="aorc-card p-3">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <h1 class="h5 fw-bold mb-0"><i class="bi bi-question-circle text-primary me-1"></i> سوالات متداول بیماران</h1>
-        <a asp-action="Create" class="aorc-btn aorc-btn-new"><i class="bi bi-plus-lg"></i> افزودن سوال جدید</a>
+<form id="saveOrdersForm" asp-action="SaveOrders" method="post">@Html.AntiForgeryToken()</form>
+
+<div class="row g-3">
+    <div class="col-12">
+        <section class="aorc-card p-3">
+            <div class="clinic-card-header">
+                <div class="clinic-card-heading">
+                    <span class="clinic-card-heading-num">۱</span>
+                    <div>
+                        <h1 class="h5 fw-bold mb-0"><i class="bi bi-question-circle text-primary me-1"></i> سوالات متداول بیماران</h1>
+                        <p class="clinic-card-desc">ترتیب چینش سوالات در آکاردئون صفحه اصلی و خروجی FAQPage Schema را تنظیم کنید.</p>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" form="saveOrdersForm" class="aorc-btn aorc-btn-refresh"><i class="bi bi-sort-numeric-down"></i> ذخیره ترتیب چینش</button>
+                    <a asp-action="Create" class="aorc-btn aorc-btn-new"><i class="bi bi-plus-lg"></i> افزودن سوال جدید</a>
+                </div>
+            </div>
+            <div class="clinic-step-bar">
+                <span class="clinic-step-pill is-active"><span class="clinic-step-num">۱</span><span>مرتب‌سازی اولویت سوالات</span></span>
+                <span class="clinic-step-pill"><span class="clinic-step-num">۲</span><span>تعیین سوال باز پیش‌فرض</span></span>
+                <span class="clinic-step-pill"><span class="clinic-step-num">۳</span><span>انتخاب سوالات داخل Schema</span></span>
+            </div>
+        </section>
     </div>
 
-    <div class="aorc-table-wrapper">
-        <table class="aorc-table">
-            <thead>
-                <tr>
-                    <th>ترتیب</th>
-                    <th>سوال</th>
-                    <th>Schema</th>
-                    <th>باز پیش‌فرض</th>
-                    <th>وضعیت</th>
-                    <th>عملیات</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model)
-                {
-                    <tr>
-                        <td>@item.SortOrder</td>
-                        <td class="fw-bold">@item.Question</td>
-                        <td><span class="aorc-badge @(item.ShowInSchema ? "aorc-badge-success" : "aorc-badge-secondary")">@(item.ShowInSchema ? "بله" : "خیر")</span></td>
-                        <td>@(item.IsExpandedDefault ? "بله" : "خیر")</td>
-                        <td><span class="aorc-badge @(item.IsActive ? "aorc-badge-success" : "aorc-badge-secondary")"><span class="aorc-badge-dot"></span>@(item.IsActive ? "فعال" : "غیرفعال")</span></td>
-                        <td>
-                            <div class="d-flex gap-1">
-                                <a asp-action="Create" asp-route-id="@item.FaqItemID" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
-                                <form asp-action="ToggleActive" asp-route-id="@item.FaqItemID" method="post" class="m-0">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-warning" type="submit">@(item.IsActive ? "مخفی" : "فعال")</button></form>
-                                <form asp-action="Delete" asp-route-id="@item.FaqItemID" method="post" class="m-0" onsubmit="return confirm('حذف شود؟');">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button></form>
-                            </div>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+    <div class="col-12">
+        <section class="aorc-card p-3">
+            <div class="clinic-card-header">
+                <div class="clinic-card-heading">
+                    <span class="clinic-card-heading-num">۲</span>
+                    <div><h2 class="h6 fw-bold mb-0">فهرست سوالات (@Model.Count سوال)</h2></div>
+                </div>
+            </div>
+            <div class="aorc-table-wrapper">
+                <table class="aorc-table">
+                    <thead>
+                        <tr>
+                            <th>ترتیب چینش</th>
+                            <th>سوال</th>
+                            <th>Schema</th>
+                            <th>باز پیش‌فرض</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            var item = Model[i];
+                            <tr>
+                                <td>
+                                    <div class="clinic-order-cell">
+                                        <input type="number" name="orders[@item.FaqItemID]" value="@item.SortOrder" min="1" max="9999" form="saveOrdersForm" class="aorc-form-control clinic-order-input" />
+                                        <form asp-action="MoveOrder" method="post" class="m-0">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.FaqItemID" />
+                                            <input type="hidden" name="moveUp" value="true" />
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary clinic-order-btn" disabled="@(i == 0)"><i class="bi bi-arrow-up"></i></button>
+                                        </form>
+                                        <form asp-action="MoveOrder" method="post" class="m-0">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.FaqItemID" />
+                                            <input type="hidden" name="moveUp" value="false" />
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary clinic-order-btn" disabled="@(i == Model.Count - 1)"><i class="bi bi-arrow-down"></i></button>
+                                        </form>
+                                    </div>
+                                </td>
+                                <td class="fw-bold">@item.Question</td>
+                                <td><span class="aorc-badge @(item.ShowInSchema ? "aorc-badge-success" : "aorc-badge-secondary")">@(item.ShowInSchema ? "بله" : "خیر")</span></td>
+                                <td>@(item.IsExpandedDefault ? "بله" : "خیر")</td>
+                                <td><span class="aorc-badge @(item.IsActive ? "aorc-badge-success" : "aorc-badge-secondary")"><span class="aorc-badge-dot"></span>@(item.IsActive ? "فعال" : "غیرفعال")</span></td>
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        <a asp-action="Create" asp-route-id="@item.FaqItemID" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                                        <form asp-action="ToggleActive" asp-route-id="@item.FaqItemID" method="post" class="m-0">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-warning" type="submit">@(item.IsActive ? "مخفی" : "فعال")</button></form>
+                                        <form asp-action="Delete" asp-route-id="@item.FaqItemID" method="post" class="m-0" onsubmit="return confirm('حذف شود؟');">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button></form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </div>
-</section>
+</div>

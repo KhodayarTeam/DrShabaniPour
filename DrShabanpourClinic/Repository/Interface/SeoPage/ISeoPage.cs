@@ -9,6 +9,8 @@ namespace DrShabanpourClinic.Repository.Interface.SeoPage
         Task<Table_SeoPage?> GetByIdAsync(long id);
         Task<SaveChangesResult.Result> SaveAsync(Table_SeoPage model);
         Task<SaveChangesResult.Result> TogglePublishAsync(long id);
+        Task<SaveChangesResult.Result> MoveOrderAsync(long id, bool moveUp);
+        Task<SaveChangesResult.Result> UpdateOrdersAsync(Dictionary<long, int> orders);
         Task<SaveChangesResult.Result> DeleteAsync(long id);
     }
 }

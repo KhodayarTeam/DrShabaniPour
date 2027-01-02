@@ -3,43 +3,92 @@
     ViewData["Title"] = "روزها و ساعات کاری";
 }
 
-<section class="aorc-card p-3">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <h1 class="h5 fw-bold mb-0"><i class="bi bi-calendar-week text-primary me-1"></i> روزها و شیفت‌های کاری مطب</h1>
-        <a asp-action="Create" class="aorc-btn aorc-btn-new"><i class="bi bi-plus-lg"></i> افزودن روز کاری</a>
+<form id="saveOrdersForm" asp-action="SaveOrders" method="post">@Html.AntiForgeryToken()</form>
+
+<div class="row g-3">
+    <div class="col-12">
+        <section class="aorc-card p-3">
+            <div class="clinic-card-header">
+                <div class="clinic-card-heading">
+                    <span class="clinic-card-heading-num">۱</span>
+                    <div>
+                        <h1 class="h5 fw-bold mb-0"><i class="bi bi-calendar-week text-primary me-1"></i> روزها و شیفت‌های کاری مطب</h1>
+                        <p class="clinic-card-desc">ترتیب نمایش کارت‌های روزهای هفته در بخش نوبت‌دهی و Schema.org را تنظیم کنید.</p>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" form="saveOrdersForm" class="aorc-btn aorc-btn-refresh"><i class="bi bi-sort-numeric-down"></i> ذخیره ترتیب چینش</button>
+                    <a asp-action="Create" class="aorc-btn aorc-btn-new"><i class="bi bi-plus-lg"></i> افزودن روز کاری</a>
+                </div>
+            </div>
+            <div class="clinic-step-bar">
+                <span class="clinic-step-pill is-active"><span class="clinic-step-num">۱</span><span>تنظیم ترتیب روزها</span></span>
+                <span class="clinic-step-pill"><span class="clinic-step-num">۲</span><span>تعریف شیفت و ساعت</span></span>
+                <span class="clinic-step-pill"><span class="clinic-step-num">۳</span><span>همگام‌سازی خودکار با Schema</span></span>
+            </div>
+        </section>
     </div>
 
-    <div class="aorc-table-wrapper">
-        <table class="aorc-table">
-            <thead>
-                <tr>
-                    <th>ترتیب</th>
-                    <th>روز</th>
-                    <th>شیفت</th>
-                    <th>URI در اسکیما</th>
-                    <th>وضعیت</th>
-                    <th>عملیات</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model)
-                {
-                    <tr>
-                        <td>@item.SortOrder</td>
-                        <td class="fw-bold">@item.DayName</td>
-                        <td>@item.ShiftText</td>
-                        <td dir="ltr"><small class="text-muted">@item.SchemaDayUri</small></td>
-                        <td><span class="aorc-badge @(item.IsActive ? "aorc-badge-success" : "aorc-badge-secondary")"><span class="aorc-badge-dot"></span>@(item.IsActive ? "فعال" : "غیرفعال")</span></td>
-                        <td>
-                            <div class="d-flex gap-1">
-                                <a asp-action="Create" asp-route-id="@item.WorkingDayID" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
-                                <form asp-action="ToggleActive" asp-route-id="@item.WorkingDayID" method="post" class="m-0">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-warning" type="submit">@(item.IsActive ? "مخفی" : "فعال")</button></form>
-                                <form asp-action="Delete" asp-route-id="@item.WorkingDayID" method="post" class="m-0" onsubmit="return confirm('حذف شود؟');">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button></form>
-                            </div>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+    <div class="col-12">
+        <section class="aorc-card p-3">
+            <div class="clinic-card-header">
+                <div class="clinic-card-heading">
+                    <span class="clinic-card-heading-num">۲</span>
+                    <div>
+                        <h2 class="h6 fw-bold mb-0">فهرست روزهای کاری (@Model.Count روز)</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="aorc-table-wrapper">
+                <table class="aorc-table">
+                    <thead>
+                        <tr>
+                            <th>ترتیب چینش</th>
+                            <th>روز</th>
+                            <th>شیفت</th>
+                            <th>URI در اسکیما</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            var item = Model[i];
+                            <tr>
+                                <td>
+                                    <div class="clinic-order-cell">
+                                        <input type="number" name="orders[@item.WorkingDayID]" value="@item.SortOrder" min="1" max="9999" form="saveOrdersForm" class="aorc-form-control clinic-order-input" />
+                                        <form asp-action="MoveOrder" method="post" class="m-0">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.WorkingDayID" />
+                                            <input type="hidden" name="moveUp" value="true" />
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary clinic-order-btn" disabled="@(i == 0)"><i class="bi bi-arrow-up"></i></button>
+                                        </form>
+                                        <form asp-action="MoveOrder" method="post" class="m-0">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.WorkingDayID" />
+                                            <input type="hidden" name="moveUp" value="false" />
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary clinic-order-btn" disabled="@(i == Model.Count - 1)"><i class="bi bi-arrow-down"></i></button>
+                                        </form>
+                                    </div>
+                                </td>
+                                <td class="fw-bold">@item.DayName</td>
+                                <td>@item.ShiftText</td>
+                                <td dir="ltr"><small class="text-muted">@item.SchemaDayUri</small></td>
+                                <td><span class="aorc-badge @(item.IsActive ? "aorc-badge-success" : "aorc-badge-secondary")"><span class="aorc-badge-dot"></span>@(item.IsActive ? "فعال" : "غیرفعال")</span></td>
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        <a asp-action="Create" asp-route-id="@item.WorkingDayID" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                                        <form asp-action="ToggleActive" asp-route-id="@item.WorkingDayID" method="post" class="m-0">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-warning" type="submit">@(item.IsActive ? "مخفی" : "فعال")</button></form>
+                                        <form asp-action="Delete" asp-route-id="@item.WorkingDayID" method="post" class="m-0" onsubmit="return confirm('حذف شود؟');">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button></form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </div>
-</section>
+</div>

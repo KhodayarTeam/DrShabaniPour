@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using DrShabanpourClinic.Core.Class;
 using DrShabanpourClinic.Core.Enum;
 using DrShabanpourClinic.Models.Context;

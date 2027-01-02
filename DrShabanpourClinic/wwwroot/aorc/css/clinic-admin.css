@@ -1,0 +1,190 @@
+/* Full-width col-12 step-by-step UX enhancements for AORC Base Theme */
+.clinic-step-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.clinic-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--aorc-radius);
+  border: 1px solid var(--aorc-border);
+  background: var(--aorc-bg-body);
+  color: var(--aorc-text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--aorc-transition);
+  flex: 1 1 180px;
+}
+
+.clinic-step-pill:hover {
+  border-color: var(--aorc-primary-accent);
+  color: var(--aorc-primary);
+  background: var(--aorc-primary-light);
+}
+
+.clinic-step-pill.is-active {
+  border-color: var(--aorc-primary);
+  background: var(--aorc-primary-light);
+  color: var(--aorc-primary);
+}
+
+.clinic-step-num {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--aorc-primary);
+  color: #ffffff;
+}
+
+.clinic-step-pill:not(.is-active) .clinic-step-num {
+  background: var(--aorc-text-muted);
+}
+
+.clinic-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--aorc-border-light);
+}
+
+.clinic-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.clinic-card-heading-num {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--aorc-primary-light);
+  color: var(--aorc-primary);
+  border: 1px solid var(--aorc-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.clinic-card-desc {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--aorc-text-muted);
+}
+
+.clinic-order-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.clinic-order-input {
+  width: 64px;
+  text-align: center;
+  padding: 0.25rem 0.35rem;
+  height: 32px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.clinic-order-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clinic-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.9rem;
+}
+
+.clinic-kpi-tile {
+  border: 1px solid var(--aorc-border);
+  border-radius: var(--aorc-radius);
+  padding: 0.95rem 1rem;
+  background: var(--aorc-bg-body);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.clinic-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.clinic-workflow-link {
+  border: 1px solid var(--aorc-border);
+  border-radius: var(--aorc-radius);
+  padding: 0.9rem 1rem;
+  background: var(--aorc-bg-body);
+  color: var(--aorc-text-primary);
+  text-decoration: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  transition: var(--aorc-transition);
+}
+
+.clinic-workflow-link:hover {
+  border-color: var(--aorc-primary-accent);
+  background: var(--aorc-primary-light);
+  color: var(--aorc-primary);
+  transform: translateY(-1px);
+}
+
+.clinic-form-hint {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.76rem;
+  color: var(--aorc-text-muted);
+}
+
+.clinic-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.aorc-card.clinic-full {
+  width: 100%;
+}
+
+html[data-theme="dark"] .clinic-step-pill,
+html[data-theme="dark"] .clinic-kpi-tile,
+html[data-theme="dark"] .clinic-workflow-link {
+  background: var(--aorc-bg-body);
+  border-color: var(--aorc-border);
+}
+
+html[data-theme="dark"] .clinic-step-pill.is-active {
+  background: var(--aorc-primary-light);
+  color: var(--aorc-primary-accent);
+}
